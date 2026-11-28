@@ -13,7 +13,7 @@ import { buildHash } from "../../utils/helpers.js";
 const CLIENT_PROFILE_FIELDS = [
   { name: "fullName", label: "Nombre completo", required: true, width: "half", inputAttrs: { maxlength: 120, autocomplete: "name" } },
   { name: "email", label: "Email", type: "email", readonly: true, width: "half", hint: "Es el email de acceso a la cuenta." },
-  { name: "occupation", label: "Ocupacion", width: "half", inputAttrs: { maxlength: 120 } },
+  { name: "occupation", label: "Ocupación", width: "half", inputAttrs: { maxlength: 120 } },
   { name: "estimatedIncome", label: "Ingreso mensual estimado", type: "number", width: "half", inputAttrs: { min: 0, step: "0.01", inputmode: "decimal" } },
   { name: "financialGoal", label: "Objetivo financiero", inputAttrs: { placeholder: "Ej: juntar un fondo de emergencia", maxlength: 300 } },
   { name: "bio", label: "Sobre mi", type: "textarea", inputAttrs: { rows: 2, maxlength: 500 } },
@@ -88,7 +88,7 @@ export class PerfilPage extends PageController {
 /** Nombre del perfil vigente y, si lo eligió el asesor, quién lo asignó. */
 function spendingProfileLabel(profile) {
   if (!profile) {
-    return "Sin asignar todavia";
+    return "Sin asignar todavía";
   }
   return profile.origin === "asesor" ? `${profile.name} (asignado por tu asesor)` : profile.name;
 }

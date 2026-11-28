@@ -15,7 +15,7 @@ import { formatCurrency, formatDate } from "../../utils/formatters.js";
 const originBadge = (expense) => badge({ text: EXPENSE_ORIGINS[expense.origin] || expense.origin, tone: expense.origin === "ticket" ? "success" : "neutral" });
 
 const SORT_OPTIONS = [
-  { value: "fecha", label: "Mas reciente" },
+  { value: "fecha", label: "Más reciente" },
   { value: "monto_desc", label: "Monto mayor" },
   { value: "monto_asc", label: "Monto menor" },
 ];
@@ -32,8 +32,8 @@ export class HistorialPage extends PageController {
       idPrefix: "history",
       ariaLabel: "Filtrar gastos",
       fields: [
-        { type: "search", name: "search", label: "Buscar", placeholder: "Comercio o descripcion" },
-        { type: "select", name: "categoryId", label: "Categoria", options: [{ value: "", label: "Todas" }] },
+        { type: "search", name: "search", label: "Buscar", placeholder: "Comercio o descripción" },
+        { type: "select", name: "categoryId", label: "Categoría", options: [{ value: "", label: "Todas" }] },
         { type: "select", name: "origin", label: "Origen", options: [{ value: "", label: "Todos" }, ...Object.entries(EXPENSE_ORIGINS).map(([value, label]) => ({ value, label }))] },
         { type: "select", name: "sort", label: "Orden", options: SORT_OPTIONS },
       ],
@@ -43,7 +43,7 @@ export class HistorialPage extends PageController {
       columns: [
         { key: "date", label: "Fecha", render: (expense) => formatDate(expense.date) },
         { key: "merchant", label: "Comercio" },
-        { key: "category", label: "Categoria" },
+        { key: "category", label: "Categoría" },
         { key: "amount", label: "Monto", align: "end", render: (expense) => formatCurrency(expense.amount) },
         { key: "origin", label: "Origen", render: originBadge },
       ],
@@ -52,7 +52,7 @@ export class HistorialPage extends PageController {
         { action: "edit", label: "Editar" },
         { action: "delete", label: "Eliminar", variant: "danger" },
       ],
-      empty: { icon: "fa-magnifying-glass", title: "No encontramos gastos para esos filtros", message: "Proba con otra categoria o borra la busqueda." },
+      empty: { icon: "fa-magnifying-glass", title: "No encontramos gastos para esos filtros", message: "Probá con otra categoría o borra la búsqueda." },
     });
     this.detailModal = this.mountChild(Modal, "#historyDetailModal", { title: "Detalle del gasto" });
 
@@ -102,10 +102,10 @@ export class HistorialPage extends PageController {
         items: [
           { label: "Comercio", value: expense.merchant },
           { label: "Fecha", value: formatDate(expense.date) },
-          { label: "Categoria", value: expense.category },
+          { label: "Categoría", value: expense.category },
           { label: "Monto", value: formatCurrency(expense.amount) },
           { label: "Origen", value: originBadge(expense) },
-          { label: "Descripcion", value: expense.description },
+          { label: "Descripción", value: expense.description },
         ],
       })
     );

@@ -34,15 +34,15 @@ export class AsesorClienteDetallePage extends PageController {
     this.clientId = this.options.params?.id;
     this.charts = {};
     this.expensesTable = this.mountChild(DataTable, "#clientExpenses", {
-      caption: "Ultimos gastos del cliente",
+      caption: "Últimos gastos del cliente",
       columns: [
         { key: "date", label: "Fecha", render: (expense) => formatDate(expense.date) },
         { key: "merchant", label: "Comercio" },
-        { key: "category", label: "Categoria" },
+        { key: "category", label: "Categoría" },
         { key: "amount", label: "Monto", align: "end", render: (expense) => formatCurrency(expense.amount) },
         { key: "origin", label: "Origen", render: (expense) => badge({ text: EXPENSE_ORIGINS[expense.origin] || expense.origin, tone: expense.origin === "ticket" ? "success" : "neutral" }) },
       ],
-      empty: { icon: "fa-receipt", title: "El cliente todavia no registro gastos" },
+      empty: { icon: "fa-receipt", title: "El cliente todavía no registro gastos" },
     });
     this.dialog = this.mountChild(RecommendationDialog, "#clientRecommendationDialog", { idPrefix: "clientDetailRec" });
 
@@ -108,13 +108,13 @@ export class AsesorClienteDetallePage extends PageController {
     this.element.querySelector("#clientProfile").innerHTML = infoCard({
       icon: "fa-user-tag",
       title: current ? current.name : "Sin perfil asignado",
-      subtitle: chosenByAdvisor ? "Elegido por vos" : "Sugerido por el sistema segun sus gastos",
+      subtitle: chosenByAdvisor ? "Elegido por vos" : "Sugerido por el sistema según sus gastos",
       body: html`
         ${current?.reason ? html`<p>${chosenByAdvisor ? `Motivo: ${current.reason}` : current.reason}</p>` : ""}
-        ${chosenByAdvisor ? html`<p class="text-muted">El sistema sugiere: ${suggested?.name || "sin sugerencia todavia"}.</p>` : ""}
+        ${chosenByAdvisor ? html`<p class="text-muted">El sistema sugiere: ${suggested?.name || "sin sugerencia todavía"}.</p>` : ""}
         ${formGrid(html`
           ${formField({ id: "clientProfile-profile", name: "profileId", label: "Asignar perfil", type: "select", options, value: current?.id || "", placeholderOption: "Elegir perfil", required: true, width: "half" })}
-          ${formField({ id: "clientProfile-reason", name: "reason", label: "Motivo (opcional)", width: "half", inputAttrs: { maxlength: PROFILE_REASON_MAX, placeholder: "Por que elegis este perfil" } })}
+          ${formField({ id: "clientProfile-reason", name: "reason", label: "Motivo (opcional)", width: "half", inputAttrs: { maxlength: PROFILE_REASON_MAX, placeholder: "Por que elegís este perfil" } })}
         `)}
       `,
       footer: html`
@@ -128,12 +128,12 @@ export class AsesorClienteDetallePage extends PageController {
     const profileId = this.element.querySelector("#clientProfile-profile")?.value || "";
     const reason = this.element.querySelector("#clientProfile-reason")?.value || "";
     if (!profileId) {
-      this.options.showToast?.("Elegi un perfil para asignar.", "warning");
+      this.options.showToast?.("Elegí un perfil para asignar.", "warning");
       return;
     }
     const assigned = await this._runAction(() => clientsService.assignSpendingProfile(this.clientId, { profileId, reason }), {
       button: trigger,
-      successMessage: "Perfil asignado. El sistema ya no lo cambia automaticamente.",
+      successMessage: "Perfil asignado. El sistema ya no lo cambia automáticamente.",
     });
     if (assigned && this._isAlive()) {
       await this._refreshProfile();
@@ -143,7 +143,7 @@ export class AsesorClienteDetallePage extends PageController {
   async _resetProfile(trigger) {
     const reset = await this._runAction(() => clientsService.resetSpendingProfile(this.clientId).then(() => true), {
       button: trigger,
-      successMessage: "Listo: el perfil vuelve a calcularse automaticamente.",
+      successMessage: "Listo: el perfil vuelve a calcularse automáticamente.",
     });
     if (reset && this._isAlive()) {
       await this._refreshProfile();
@@ -178,13 +178,13 @@ export class AsesorClienteDetallePage extends PageController {
   _renderRecommendations(sent) {
     this.element.querySelector("#clientRecommendations").innerHTML = sent.length
       ? html`${sent.map((recommendation) => recommendationCard({ recommendation }))}`
-      : emptyState({ icon: "fa-lightbulb", title: "Todavia no le enviaste recomendaciones" });
+      : emptyState({ icon: "fa-lightbulb", title: "Todavía no le enviaste recomendaciones" });
   }
 
   async _createRecommendation(recommendation) {
     this.dialog.setBusy(true);
     const created = await this._runAction(() => recommendationsService.create(recommendation), {
-      successMessage: "Recomendacion creada y enviada al cliente.",
+      successMessage: "Recomendación creada y enviada al cliente.",
     });
     this.dialog.setBusy(false);
 

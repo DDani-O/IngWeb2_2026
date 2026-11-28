@@ -212,7 +212,7 @@ describe("perfil vigente: sugerencia del sistema y elección del asesor", () => 
       descripcion: "",
       origen: "sistema",
       motivo:
-        "Asignado por el sistema: el gasto discrecional fue el 21% de los ultimos 3 meses.",
+        "Asignado por el sistema: el gasto discrecional fue el 21% de los últimos 3 meses.",
     });
   });
 
@@ -401,7 +401,7 @@ describe("análisis del cliente", () => {
     expect(analisis.alertas).toEqual([
       expect.objectContaining({
         nivel: "info",
-        titulo: "Todavia no registraste gastos este mes",
+        titulo: "Todavía no registraste gastos este mes",
       }),
     ]);
   });

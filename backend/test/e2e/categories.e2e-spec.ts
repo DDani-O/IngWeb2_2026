@@ -41,7 +41,7 @@ describe("Catálogos (e2e)", () => {
     expect(Object.keys(res.body[0]).sort()).toEqual(["icono", "id", "nombre"]);
   });
 
-  it("GET /spending-profiles devuelve [{ id, nombre, descripcion }]", async () => {
+  it("GET /spending-profiles devuelve [{ id, nombre, descripción }]", async () => {
     const res = await api(app)
       .get("/spending-profiles")
       .set("Authorization", `Bearer ${cliente.token}`)

@@ -1,11 +1,8 @@
 /** Página #/asesor/clientes (asesor): cartera de clientes con búsqueda y acceso al análisis. */
 import { PageController } from "../../core/PageController.js";
-import { CLIENT_TABLE_COLUMNS, CLIENT_VIEW_MODES, clientCard } from "../../components/molecules/clientCard.js";
-import { emptyState } from "../../components/molecules/stateBlock.js";
-import { DataTable } from "../../components/organisms/DataTable.js";
+import { ClientList } from "../../components/organisms/ClientList.js";
 import { FilterBar } from "../../components/organisms/FilterBar.js";
 import { RecommendationDialog } from "../../components/organisms/RecommendationDialog.js";
-import { ViewToggle } from "../../components/organisms/ViewToggle.js";
 import { clientsService } from "../../services/clients.service.js";
 import { recommendationsService } from "../../services/recommendations.service.js";
 import { RISK_LEVELS, ROUTES } from "../../utils/constants.js";
@@ -13,9 +10,12 @@ import { fillRoute } from "../../utils/helpers.js";
 import { html } from "../../utils/html.js";
 
 const CLIENT_ACTIONS = [
-  { action: "detail", label: "Ver analisis" },
-  { action: "recommend", label: "Enviar recomendacion", variant: "primary" },
+  { action: "detail", label: "Ver análisis" },
+  { action: "recommend", label: "Enviar recomendación", variant: "primary" },
 ];
+
+/** Contador de la lista (ClientList lo anuncia al filtrar con `announceHeader`). */
+const clientCount = (count) => html`<p class="text-muted">${count} ${count === 1 ? "cliente visible" : "clientes visibles"}</p>`;
 
 /**
  * Clientes asignados al asesor (consigna §3: visualizar usuarios y generar recomendaciones).
@@ -38,11 +38,10 @@ export class AsesorClientesPage extends PageController {
         { type: "select", name: "status", label: "Estado", options: [{ value: "", label: "Todos" }, { value: "activo", label: "Activo" }, { value: "inactivo", label: "Inactivo" }] },
       ],
     });
-    this.mountChild(ViewToggle, "#clientsView", { label: "Vista de clientes", value: "cards", modes: CLIENT_VIEW_MODES });
-    this.table = this.mountChild(DataTable, "#clientsTable", {
-      columns: CLIENT_TABLE_COLUMNS,
-      caption: "Clientes asignados",
+    this.clientList = this.mountChild(ClientList, "#clientsList", {
       actions: CLIENT_ACTIONS,
+      header: clientCount(0),
+      announceHeader: true,
       empty: { icon: "fa-users", title: "No hay clientes para estos filtros" },
     });
     this.dialog = this.mountChild(RecommendationDialog, "#clientRecommendationDialog", { idPrefix: "clientsRec" });
@@ -61,14 +60,7 @@ export class AsesorClientesPage extends PageController {
 
   attachEvents() {
     this.listen(this.element, "filters-change", () => this._applyFilters());
-    this.listen(this.element, "view-change", (event) => this._showView(event.detail.value));
-    this.listen(this.element, "row-action", (event) => this._handleAction(event.detail.action, event.detail.id));
-    this.listen(this.element.querySelector("#clientsCards"), "click", (event) => {
-      const trigger = event.target.closest("[data-action]");
-      if (trigger) {
-        this._handleAction(trigger.dataset.action, trigger.dataset.id);
-      }
-    });
+    this.listen(this.element, "client-action", (event) => this._handleAction(event.detail.action, event.detail.client));
     this.listen(this.element.querySelector('[data-action="new-recommendation"]'), "click", () => this.dialog.open());
     this.listen(this.element, "recommendation-submit", (event) => this._createRecommendation(event.detail.recommendation));
   }
@@ -83,24 +75,10 @@ export class AsesorClientesPage extends PageController {
       return matchesSearch && (!risk || client.riskLevel === risk) && (!status || client.status === status);
     });
 
-    this._setText("#clientsCount", `${visible.length} clientes visibles`);
-    this.element.querySelector("#clientsCards").innerHTML = visible.length
-      ? html`${visible.map((client) => clientCard({ client, actions: CLIENT_ACTIONS }))}`
-      : emptyState({ icon: "fa-users", title: "No hay clientes para estos filtros" });
-    this.table.update({ rows: visible });
+    this.clientList.update({ clients: visible, header: clientCount(visible.length) });
   }
 
-  _showView(view) {
-    this.element.querySelector("#clientsCards").classList.toggle("app-hidden", view === "table");
-    this.element.querySelector("#clientsTable").classList.toggle("app-hidden", view !== "table");
-  }
-
-  _handleAction(action, clientId) {
-    const client = this.clients.find((item) => item.id === clientId);
-    if (!client) {
-      return;
-    }
-
+  _handleAction(action, client) {
     if (action === "recommend") {
       this.dialog.open(client.id);
       return;
@@ -114,7 +92,7 @@ export class AsesorClientesPage extends PageController {
   async _createRecommendation(recommendation) {
     this.dialog.setBusy(true);
     const created = await this._runAction(() => recommendationsService.create(recommendation), {
-      successMessage: "Recomendacion creada y enviada al cliente.",
+      successMessage: "Recomendación creada y enviada al cliente.",
     });
     this.dialog.setBusy(false);
 

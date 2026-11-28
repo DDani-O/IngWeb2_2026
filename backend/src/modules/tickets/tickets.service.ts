@@ -57,7 +57,7 @@ export class TicketsService {
       );
     }
     if (file.size > TICKET_MAX_BYTES) {
-      throw validationError("El archivo supera el tamano maximo de 5 MB.", [
+      throw validationError("El archivo supera el tamaño máximo de 5 MB.", [
         "archivo",
       ]);
     }

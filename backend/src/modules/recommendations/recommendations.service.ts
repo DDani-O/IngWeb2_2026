@@ -97,7 +97,7 @@ export class RecommendationsService {
 
     if (error || !data) {
       this.logger.error(`recomendaciones read: ${error?.message}`);
-      throw internalError("No se pudo marcar la recomendacion como leida.");
+      throw internalError("No se pudo marcar la recomendación como leída.");
     }
     return toRecomendacion(data as unknown as RecomendacionRow);
   }
@@ -149,7 +149,7 @@ export class RecommendationsService {
 
     if (error || !data) {
       this.logger.error(`recomendaciones insert: ${error?.message}`);
-      throw internalError("No se pudo crear la recomendacion.");
+      throw internalError("No se pudo crear la recomendación.");
     }
     return toRecomendacion(data as unknown as RecomendacionRow);
   }
@@ -159,7 +159,7 @@ export class RecommendationsService {
     id: string,
   ): Promise<Recomendacion> {
     if (!isUUID(id)) {
-      throw notFoundError("Recomendacion no encontrada.");
+      throw notFoundError("Recomendación no encontrada.");
     }
     const { data, error } = await this.supabase
       .from("recomendaciones_financieras")
@@ -170,10 +170,10 @@ export class RecommendationsService {
 
     if (error) {
       this.logger.error(`recomendaciones get: ${error.message}`);
-      throw internalError("No se pudo obtener la recomendacion.");
+      throw internalError("No se pudo obtener la recomendación.");
     }
     if (!data) {
-      throw notFoundError("Recomendacion no encontrada.");
+      throw notFoundError("Recomendación no encontrada.");
     }
     return toRecomendacion(data as unknown as RecomendacionRow);
   }

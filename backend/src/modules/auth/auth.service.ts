@@ -53,7 +53,7 @@ export class AuthService {
       );
       if (foreign.length) {
         throw validationError(
-          "La matricula y la especialidad solo corresponden a asesores.",
+          "La matrícula y la especialidad solo corresponden a asesores.",
           [...foreign],
         );
       }
@@ -75,7 +75,7 @@ export class AuthService {
         );
       }
       if ((createError as { code?: string } | null)?.code === "weak_password") {
-        throw validationError("La contrasena es demasiado debil.", [
+        throw validationError("La contraseña es demasiado débil.", [
           "password",
         ]);
       }
@@ -109,7 +109,7 @@ export class AuthService {
       throw new ApiException(
         HttpStatus.UNAUTHORIZED,
         "CREDENCIALES_INVALIDAS",
-        "Email o contrasena invalida.",
+        "Email o contraseña inválida.",
       );
     }
 
@@ -122,7 +122,7 @@ export class AuthService {
       throw new ApiException(
         HttpStatus.UNAUTHORIZED,
         "CREDENCIALES_INVALIDAS",
-        "Email o contrasena invalida.",
+        "Email o contraseña inválida.",
       );
     }
 
@@ -149,7 +149,7 @@ export class AuthService {
       throw new ApiException(
         HttpStatus.UNAUTHORIZED,
         "NO_AUTENTICADO",
-        "La sesion no es valida o expiro.",
+        "La sesión no es válida o expiró.",
       );
     }
     return usuario;
@@ -193,7 +193,7 @@ export class AuthService {
         throw new ApiException(
           HttpStatus.CONFLICT,
           "MATRICULA_DUPLICADA",
-          "La matricula ya esta registrada.",
+          "La matrícula ya está registrada.",
         );
       }
       this.logger.error(`perfil insert: ${profileError.message}`);

@@ -52,7 +52,7 @@ export const notFoundError = (mensaje: string) =>
 
 /** 403: rol incorrecto o cliente no asignado al asesor. */
 export const forbiddenError = (
-  mensaje = "No tenes permiso para esta accion.",
+  mensaje = "No tenés permiso para esta acción.",
 ) => new ApiException(HttpStatus.FORBIDDEN, "PROHIBIDO", mensaje);
 
 /** 500: error no controlado (el detalle técnico va al log, no a la respuesta). */

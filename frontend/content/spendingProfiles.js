@@ -11,7 +11,7 @@ const SPENDING_PROFILES_CONTENT = [
     tagline: "El Ahorrador Profesional",
     colorClass: "profile-card--dracula",
     description:
-      "Eres tan cuidadoso con tu dinero que hasta los vampiros toman apuntes. Te encanta guardar cada peso y ves el ahorro como un deporte olimpico.",
+      "Eres tan cuidadoso con tu dinero que hasta los vampiros toman apuntes. Te encanta guardar cada peso y ves el ahorro como un deporte olímpico.",
     characteristics: [
       "Gastos muy controlados y predecibles",
       "Ratio de ahorro: 40-50% de tus ingresos",
@@ -57,7 +57,7 @@ const SPENDING_PROFILES_CONTENT = [
     tagline: "El Gaudior Desenfrenado",
     colorClass: "profile-card--espiritu-libre",
     description:
-      "Gastas con libertad... quizas demasiada. Pero hey, la vida es para vivirla. Aunque tambien es para pagarla. Necesitas mas cuidado con tus finanzas.",
+      "Gastas con libertad... quizás demasiada. Pero hey, la vida es para vivirla. Aunque también es para pagarla. Necesitas más cuidado con tus finanzas.",
     characteristics: [
       "Gastos altos sin mucho control",
       "Ratio de ahorro: 0-15% de tus ingresos",

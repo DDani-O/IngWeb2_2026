@@ -240,8 +240,8 @@ Las implementan `src/modules/analysis/analysis.rules.ts` (con tests en `analysis
   1. Sin gastos en el período: una sola `info` ("Sin gastos en el periodo analizado").
   2. Con gastos inusuales: `danger`.
   3. Con variación > 10 %: `warning`.
-  4. Si no hubo ninguna de las anteriores y el mes en curso no tiene gastos: `info` ("Todavia no registraste gastos este mes").
-  5. Si lo tiene: `success` ("Tus gastos estan dentro de lo habitual"). Nunca `success` con el mes en $0.
+  4. Si no hubo ninguna de las anteriores y el mes en curso no tiene gastos: `info` ("Todavía no registraste gastos este mes").
+  5. Si lo tiene: `success` ("Tus gastos están dentro de lo habitual"). Nunca `success` con el mes en $0.
 - **`nivel_riesgo`:**
   - `alto`: 2 o más gastos inusuales, o variación > 25 %.
   - `medio`: 1 gasto inusual, o variación > 10 %.

@@ -28,7 +28,7 @@ function flattenErrors(
           [
             path,
             key === "whitelistValidation"
-              ? `El campo ${path} no esta permitido.`
+              ? `El campo ${path} no está permitido.`
               : String(message),
           ],
         ]

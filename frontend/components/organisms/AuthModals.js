@@ -88,7 +88,7 @@ export class AuthModals extends Component {
         this.loginModal?.hide();
         this.dispatch("auth-success", { user });
       } catch (error) {
-        this._showError("#loginError", error.message || "No se pudo iniciar sesion.");
+        this._showError("#loginError", error.message || "No se pudo iniciar sesión.");
       }
     });
   }

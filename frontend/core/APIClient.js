@@ -7,7 +7,7 @@ import { eventBus } from "./EventBus.js";
  * Error normalizado de la API. El backend responde { error, mensaje, codigo, detalles }.
  */
 class ApiError extends Error {
-  constructor({ status = 0, code = "ERROR", message = "Error de comunicacion con el servidor.", details = null } = {}) {
+  constructor({ status = 0, code = "ERROR", message = "Error de comunicación con el servidor.", details = null } = {}) {
     super(message);
     this.name = "ApiError";
     this.status = status;
@@ -140,7 +140,7 @@ export class APIClient {
     const error = new ApiError({
       status,
       code: body?.codigo || `HTTP_${status}`,
-      message: body?.mensaje || "Error de comunicacion con el servidor.",
+      message: body?.mensaje || "Error de comunicación con el servidor.",
       details: body?.detalles || null,
     });
 
@@ -202,14 +202,14 @@ export class APIClient {
         try {
           body = JSON.parse(text);
         } catch {
-          body = { mensaje: "Respuesta invalida del servidor.", codigo: "RESPUESTA_INVALIDA" };
+          body = { mensaje: "Respuesta inválida del servidor.", codigo: "RESPUESTA_INVALIDA" };
         }
       }
 
       return { status: response.status, body };
     } catch (error) {
       if (error.name === "AbortError") {
-        throw new ApiError({ code: "TIEMPO_AGOTADO", message: "El servidor tardo demasiado en responder." });
+        throw new ApiError({ code: "TIEMPO_AGOTADO", message: "El servidor tardó demasiado en responder." });
       }
       throw new ApiError({ code: "SIN_CONEXION", message: "No se pudo conectar con el servidor." });
     } finally {

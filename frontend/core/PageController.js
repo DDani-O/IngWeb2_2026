@@ -40,7 +40,7 @@ export class PageController extends Component {
    * Mientras corre, deshabilita el botón indicado para evitar doble envío.
    * @returns {Promise<*>} resultado de la tarea o null si falló
    */
-  async _runAction(task, { button = null, successMessage = "", errorMessage = "No pudimos completar la accion." } = {}) {
+  async _runAction(task, { button = null, successMessage = "", errorMessage = "No pudimos completar la acción." } = {}) {
     if (button) {
       button.disabled = true;
     }

@@ -15,9 +15,9 @@ export class CreateRecommendationDto {
   cliente_id!: string;
 
   @Trim()
-  @IsString({ message: "El titulo es obligatorio." })
-  @IsNotEmpty({ message: "El titulo es obligatorio." })
-  @MaxLength(120, { message: "El titulo no puede superar los 120 caracteres." })
+  @IsString({ message: "El título es obligatorio." })
+  @IsNotEmpty({ message: "El título es obligatorio." })
+  @MaxLength(120, { message: "El título no puede superar los 120 caracteres." })
   titulo!: string;
 
   @Trim()
@@ -29,10 +29,10 @@ export class CreateRecommendationDto {
   mensaje!: string;
 
   @IsIn([...RECOMMENDATION_TYPES], {
-    message: "Tipo de recomendacion invalido.",
+    message: "Tipo de recomendación inválido.",
   })
   tipo!: (typeof RECOMMENDATION_TYPES)[number];
 
-  @IsIn([...RECOMMENDATION_PRIORITIES], { message: "Prioridad invalida." })
+  @IsIn([...RECOMMENDATION_PRIORITIES], { message: "Prioridad inválida." })
   prioridad!: (typeof RECOMMENDATION_PRIORITIES)[number];
 }

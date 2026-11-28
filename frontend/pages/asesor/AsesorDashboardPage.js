@@ -1,15 +1,12 @@
 /** Página #/asesor/dashboard (asesor): panel de la cartera. */
 import { PageController } from "../../core/PageController.js";
 import { alertItem } from "../../components/molecules/alertItem.js";
-import { CLIENT_TABLE_COLUMNS, CLIENT_VIEW_MODES, clientCard } from "../../components/molecules/clientCard.js";
 import { dateCard } from "../../components/molecules/dateCard.js";
 import { infoCard } from "../../components/molecules/infoCard.js";
 import { mediaItem } from "../../components/molecules/mediaItem.js";
-import { emptyState } from "../../components/molecules/stateBlock.js";
 import { statCard } from "../../components/molecules/statCard.js";
-import { DataTable } from "../../components/organisms/DataTable.js";
+import { ClientList } from "../../components/organisms/ClientList.js";
 import { RecommendationDialog } from "../../components/organisms/RecommendationDialog.js";
-import { ViewToggle } from "../../components/organisms/ViewToggle.js";
 import { analysisService } from "../../services/analysis.service.js";
 import { clientsService } from "../../services/clients.service.js";
 import { recommendationsService } from "../../services/recommendations.service.js";
@@ -20,6 +17,12 @@ import { html } from "../../utils/html.js";
 
 const BOARD_ITEMS_PER_COLUMN = 3;
 const SENT_LIMIT = 10;
+
+const clientDetailRoute = (client) => fillRoute(ROUTES.ADVISOR_CLIENTE_DETALLE, { id: client.id });
+
+/** Título de la sección de clientes, con la cantidad asignada. */
+const clientsTitle = (count) =>
+  html`<h2 class="section-title"><i class="fa-solid fa-users accent" aria-hidden="true"></i>Mis Clientes (${count} asignados)</h2>`;
 
 /**
  * Dashboard del asesor: estado de la cartera, clientes, análisis por perfil y recomendaciones enviadas.
@@ -38,12 +41,10 @@ export class AsesorDashboardPage extends PageController {
     this._setText("#advisorWelcome", firstName ? `Hola, ${firstName}!` : "Hola!");
     this.element.querySelector("#advisorDate").innerHTML = dateCard();
 
-    this.mountChild(ViewToggle, "#advisorClientsView", { label: "Vista de clientes", value: "cards", modes: CLIENT_VIEW_MODES });
-    this.clientsTable = this.mountChild(DataTable, "#advisorClientsTable", {
-      columns: CLIENT_TABLE_COLUMNS,
-      caption: "Clientes asignados",
-      actions: [{ action: "analysis", label: "Ver analisis" }],
-      empty: { icon: "fa-users", title: "Todavia no tenes clientes asignados" },
+    this.clientList = this.mountChild(ClientList, "#advisorClientsList", {
+      actions: [{ action: "analysis", label: "Ver análisis", href: (client) => buildHash(clientDetailRoute(client)) }],
+      header: clientsTitle(0),
+      empty: { icon: "fa-users", title: "Todavía no tenés clientes asignados" },
     });
     this.dialog = this.mountChild(RecommendationDialog, "#advisorRecommendationDialog", { idPrefix: "advisorDashboardRec" });
 
@@ -68,10 +69,7 @@ export class AsesorDashboardPage extends PageController {
   }
 
   attachEvents() {
-    this.listen(this.element, "view-change", (event) => this._showView(event.detail.value));
-    this.listen(this.element, "row-action", (event) =>
-      this.options.router?.navigate(fillRoute(ROUTES.ADVISOR_CLIENTE_DETALLE, { id: event.detail.id }))
-    );
+    this.listen(this.element, "client-action", (event) => this.options.router?.navigate(clientDetailRoute(event.detail.client)));
     this.listen(this.element, "recommendation-submit", (event) => this._createRecommendation(event.detail.recommendation));
     this.listen(this.element.querySelector('[data-action="new-recommendation"]'), "click", () => this.dialog.open());
   }
@@ -84,24 +82,13 @@ export class AsesorDashboardPage extends PageController {
     const readRate = summary.sentRecommendations ? Math.round((summary.readRecommendations / summary.sentRecommendations) * 100) : 0;
     this.element.querySelector("#advisorStats").innerHTML = html`
       ${statCard({ label: "Clientes activos", emoji: "👥", value: summary.activeClients, subtitle: "Asignados a tu cartera" })}
-      ${statCard({ label: "Recomendaciones leidas", emoji: "📈", value: readRate, format: "percent", subtitle: `${summary.readRecommendations} de ${summary.sentRecommendations} enviadas` })}
+      ${statCard({ label: "Recomendaciones leídas", emoji: "📈", value: readRate, format: "percent", subtitle: `${summary.readRecommendations} de ${summary.sentRecommendations} enviadas` })}
       ${statCard({ label: "Clientes con gastos inusuales", emoji: "📌", value: summary.clientsWithAlerts, subtitle: "Requieren seguimiento" })}
     `;
   }
 
   _renderClients() {
-    this._setText("#advisorClientsCount", String(this.clients.length));
-    const analysisLink = (client) => [{ action: "analysis", label: "Ver analisis", href: buildHash(fillRoute(ROUTES.ADVISOR_CLIENTE_DETALLE, { id: client.id })) }];
-
-    this.element.querySelector("#advisorClientsCards").innerHTML = this.clients.length
-      ? html`${this.clients.map((client) => clientCard({ client, actions: analysisLink(client) }))}`
-      : emptyState({ icon: "fa-users", title: "Todavia no tenes clientes asignados" });
-    this.clientsTable.update({ rows: this.clients });
-  }
-
-  _showView(view) {
-    this.element.querySelector("#advisorClientsCards").classList.toggle("app-hidden", view === "table");
-    this.element.querySelector("#advisorClientsTable").classList.toggle("app-hidden", view !== "table");
+    this.clientList.update({ clients: this.clients, header: clientsTitle(this.clients.length) });
   }
 
   _renderCharts(summary) {
@@ -123,7 +110,7 @@ export class AsesorDashboardPage extends PageController {
         datasets: [{ label: "Gasto", data: summary.spendByProfile.map((item) => item.amount) }],
       },
       "#advisorActivityChart": {
-        title: "Actividad de clientes (ultimos 7 meses)",
+        title: "Actividad de clientes (últimos 7 meses)",
         icon: "fa-chart-line",
         type: "line",
         caption: "Clientes que registraron al menos un gasto en el mes.",
@@ -146,14 +133,14 @@ export class AsesorDashboardPage extends PageController {
 
     this.element.querySelector("#advisorRecommendations").innerHTML = html`
       ${column("Sin leer", "fa-envelope", sent.filter((item) => !item.read))}
-      ${column("Leidas", "fa-envelope-open", sent.filter((item) => item.read))}
+      ${column("Leídas", "fa-envelope-open", sent.filter((item) => item.read))}
     `;
   }
 
   async _createRecommendation(recommendation) {
     this.dialog.setBusy(true);
     const created = await this._runAction(() => recommendationsService.create(recommendation), {
-      successMessage: "Recomendacion creada y enviada al cliente.",
+      successMessage: "Recomendación creada y enviada al cliente.",
     });
     this.dialog.setBusy(false);
 

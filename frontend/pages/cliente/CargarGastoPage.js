@@ -69,7 +69,7 @@ export class CargarGastoPage extends PageController {
             trailing: html`${formatCurrency(expense.amount)}${badge({ text: EXPENSE_ORIGINS[expense.origin] || expense.origin, tone: expense.origin === "ticket" ? "success" : "neutral" })}`,
           })
         )}`
-      : emptyState({ icon: "fa-receipt", title: "Todavia no cargaste gastos" });
+      : emptyState({ icon: "fa-receipt", title: "Todavía no cargaste gastos" });
   }
 
   async _create(values) {
@@ -137,7 +137,7 @@ export class CargarGastoPage extends PageController {
       container.innerHTML = infoCard({
         title: "No pudimos leer el ticket",
         icon: "fa-triangle-exclamation",
-        subtitle: "La imagen quedo guardada junto al gasto. Completa el formulario a mano.",
+        subtitle: "La imagen quedó guardada junto al gasto. Completa el formulario a mano.",
         body: keyValueList({ items: [{ label: "Archivo", value: analysis.fileName }] }),
       });
       return;
@@ -146,13 +146,13 @@ export class CargarGastoPage extends PageController {
     container.innerHTML = infoCard({
       title: "Datos detectados",
       icon: "fa-circle-check",
-      subtitle: "Ya los cargamos en el formulario: revisalos y corregi lo que haga falta.",
+      subtitle: "Ya los cargamos en el formulario: revisalos y corregí lo que haga falta.",
       body: keyValueList({
         items: [
           { label: "Archivo", value: analysis.fileName },
           { label: "Comercio", value: analysis.merchant },
           { label: "Monto", value: analysis.amount === null ? "-" : formatCurrency(analysis.amount) },
-          { label: "Categoria sugerida", value: analysis.categoryName },
+          { label: "Categoría sugerida", value: analysis.categoryName },
           { label: "Fecha", value: analysis.date ? formatDate(analysis.date) : "-" },
           { label: "Confianza", value: analysis.confidence === null ? "-" : `${analysis.confidence}%` },
         ],

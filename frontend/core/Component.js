@@ -41,7 +41,7 @@ export class Component {
    */
   render() {
     throw new Error(
-      `${this.constructor.name} debe implementar el metodo render().`
+      `${this.constructor.name} debe implementar el método render().`
     );
   }
 
@@ -58,7 +58,7 @@ export class Component {
   mount() {
     if (!this.element) {
       throw new Error(
-        `${this.constructor.name} no encontro un elemento valido para montar.`
+        `${this.constructor.name} no encontró un elemento válido para montar.`
       );
     }
 

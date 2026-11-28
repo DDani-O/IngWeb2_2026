@@ -335,7 +335,7 @@ export class LandingPage extends Component {
           <article class="landing-plan ${plan.highlighted ? "landing-plan--highlight" : ""}">
             ${
               plan.highlighted
-                ? html`<span class="landing-plan__badge">MAS POPULAR</span>`
+                ? html`<span class="landing-plan__badge">MÁS POPULAR</span>`
                 : ""
             }
             <h3 class="landing-card__title">${plan.name}</h3>

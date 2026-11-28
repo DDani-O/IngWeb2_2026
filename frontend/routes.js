@@ -26,7 +26,7 @@ export const routes = [
   {
     path: ROUTES.PLACEHOLDER,
     layout: "public",
-    title: "Seccion temporal",
+    title: "Sección temporal",
     page: lazy(() => import("./pages/public/PlaceholderPage.js"), "PlaceholderPage"),
   },
   {
@@ -50,8 +50,8 @@ export const routes = [
     meta: { role: ROLES.ADVISOR },
     children: [
       { path: "dashboard", title: "Panel asesor", page: lazy(() => import("./pages/asesor/AsesorDashboardPage.js"), "AsesorDashboardPage") },
-      { path: "clientes", title: "Gestion de clientes", page: lazy(() => import("./pages/asesor/AsesorClientesPage.js"), "AsesorClientesPage") },
-      { path: "clientes/:id", title: "Analisis del cliente", activeNav: ROUTES.ADVISOR_CLIENTES, page: lazy(() => import("./pages/asesor/AsesorClienteDetallePage.js"), "AsesorClienteDetallePage") },
+      { path: "clientes", title: "Gestión de clientes", page: lazy(() => import("./pages/asesor/AsesorClientesPage.js"), "AsesorClientesPage") },
+      { path: "clientes/:id", title: "Análisis del cliente", activeNav: ROUTES.ADVISOR_CLIENTES, page: lazy(() => import("./pages/asesor/AsesorClienteDetallePage.js"), "AsesorClienteDetallePage") },
       { path: "perfil", title: "Perfil del asesor", page: lazy(() => import("./pages/asesor/AsesorPerfilPage.js"), "AsesorPerfilPage") },
     ],
   },
@@ -66,7 +66,7 @@ export const notFoundRoute = {
   props: {
     query: {
       title: "Ruta no encontrada",
-      description: "La ruta solicitada no existe. Podes volver a la pagina anterior o ir al inicio.",
+      description: "La ruta solicitada no existe. Podés volver a la página anterior o ir al inicio.",
       icon: "fa-route",
       ctaText: "Ir al Inicio",
       ctaUrl: ROUTES.HOME,

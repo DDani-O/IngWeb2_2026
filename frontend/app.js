@@ -46,7 +46,7 @@ function initializeApplication() {
     }
 
     authManager.logout();
-    showToast("Tu sesion expiro. Volve a iniciar sesion.", "warning");
+    showToast("Tu sesión expiró. Volvé a iniciar sesión.", "warning");
     router.navigate(ROUTES.HOME, { modal: "login" });
   });
 
@@ -105,7 +105,7 @@ function createAppLayout(config) {
     user: authManager.getCurrentUser(),
     onLogout: () => {
       authManager.logout();
-      showToast("Sesion finalizada correctamente.", "success");
+      showToast("Sesión finalizada correctamente.", "success");
       router.navigate(ROUTES.HOME, { modal: "login" });
     },
     onReturnHome: (path) => tabRegistry.returnTo(path, (target) => router.navigate(target)),

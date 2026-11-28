@@ -184,7 +184,7 @@ const DEFAULT_ADVISOR_CAPACITY = 5;
 function allowOnly(values, fields) {
   const extra = Object.keys(values || {}).filter((field) => !fields.includes(field));
   if (extra.length) {
-    throw new HttpError(422, "VALIDACION", `El campo ${extra[0]} no esta permitido.`, { campos: extra });
+    throw new HttpError(422, "VALIDACION", `El campo ${extra[0]} no está permitido.`, { campos: extra });
   }
 }
 
@@ -211,7 +211,7 @@ function checkLimit(query, max) {
   }
   const value = Number(query.limite);
   if (!Number.isInteger(value) || value < 1 || value > max) {
-    throw new HttpError(422, "VALIDACION", `El limite debe ser un entero entre 1 y ${max}.`, { campos: ["limite"] });
+    throw new HttpError(422, "VALIDACION", `El límite debe ser un entero entre 1 y ${max}.`, { campos: ["limite"] });
   }
 }
 
@@ -229,7 +229,7 @@ function validateExpense(body, { partial = false } = {}) {
 
   allowOnly(body, ["comercio", "fecha_gasto", "monto", "categoria_id", "descripcion", "origen", "ticket_id"]);
   checkMaxLength(body, "comercio", 100, "El comercio");
-  checkMaxLength(body, "descripcion", 500, "La descripcion");
+  checkMaxLength(body, "descripcion", 500, "La descripción");
 
   if (body.comercio !== undefined && !String(body.comercio).trim()) {
     throw new HttpError(422, "VALIDACION", "El comercio es obligatorio.", { campos: ["comercio"] });
@@ -237,7 +237,7 @@ function validateExpense(body, { partial = false } = {}) {
 
   const decimals = (value) => (String(value).split(".")[1] || "").length;
   if (body.monto !== undefined && (typeof body.monto !== "number" || !Number.isFinite(body.monto) || decimals(body.monto) > 2)) {
-    throw new HttpError(422, "VALIDACION", "El monto debe ser un numero con hasta 2 decimales.", { campos: ["monto"] });
+    throw new HttpError(422, "VALIDACION", "El monto debe ser un número con hasta 2 decimales.", { campos: ["monto"] });
   }
 
   if (body.monto !== undefined && !(body.monto > 0)) {
@@ -254,7 +254,7 @@ function validateExpense(body, { partial = false } = {}) {
   }
 
   if (body.categoria_id !== undefined && !db.categorias_de_gasto.some((item) => item.id === body.categoria_id)) {
-    throw new HttpError(422, "VALIDACION", "La categoria no existe.", { campos: ["categoria_id"] });
+    throw new HttpError(422, "VALIDACION", "La categoría no existe.", { campos: ["categoria_id"] });
   }
 
   if (body.origen !== undefined && !["manual", "ticket"].includes(body.origen)) {
@@ -277,7 +277,7 @@ function assertAssignedClient(advisor, clientId) {
     (item) => item.asesor_id === advisor.id && item.cliente_id === clientId && item.activo
   );
   if (!assigned) {
-    throw new HttpError(403, "PROHIBIDO", "El cliente no esta asignado a este asesor.");
+    throw new HttpError(403, "PROHIBIDO", "El cliente no está asignado a este asesor.");
   }
 }
 
@@ -301,7 +301,7 @@ function assertUniqueLicense(matricula, exceptUserId = null) {
     (item) => item.usuario_id !== exceptUserId && String(item.matricula).toLowerCase() === String(matricula).trim().toLowerCase()
   );
   if (taken) {
-    throw new HttpError(409, "MATRICULA_DUPLICADA", "La matricula ya esta registrada.");
+    throw new HttpError(409, "MATRICULA_DUPLICADA", "La matrícula ya está registrada.");
   }
 }
 
@@ -376,7 +376,7 @@ const routes = [
       requireFields(body, ["email", "password"]);
       const user = db.usuarios.find((item) => item.email.toLowerCase() === String(body.email).toLowerCase());
       if (!user || user.password !== body.password) {
-        throw new HttpError(401, "CREDENCIALES_INVALIDAS", "Email o contrasena invalida.");
+        throw new HttpError(401, "CREDENCIALES_INVALIDAS", "Email o contraseña inválida.");
       }
       return { status: 200, body: issueSession(user) };
     },
@@ -391,10 +391,10 @@ const routes = [
       }
       // Misma regla que el back (register.dto.ts) y que isStrongPassword.
       if (!isStrongPassword(body.password)) {
-        throw new HttpError(422, "VALIDACION", "La contrasena debe tener al menos 8 caracteres, una mayuscula y un numero.", { campos: ["password"] });
+        throw new HttpError(422, "VALIDACION", "La contraseña debe tener al menos 8 caracteres, una mayúscula y un número.", { campos: ["password"] });
       }
       if (String(body.password).length > 72) {
-        throw new HttpError(422, "VALIDACION", "La contrasena no puede superar los 72 caracteres.", { campos: ["password"] });
+        throw new HttpError(422, "VALIDACION", "La contraseña no puede superar los 72 caracteres.", { campos: ["password"] });
       }
       if (body.rol === "asesor") {
         requireFields(body, ["matricula", "especialidad"]);
@@ -402,7 +402,7 @@ const routes = [
       } else {
         const foreign = ["matricula", "especialidad"].filter((field) => body[field] !== undefined);
         if (foreign.length) {
-          throw new HttpError(422, "VALIDACION", "La matricula y la especialidad solo corresponden a asesores.", { campos: foreign });
+          throw new HttpError(422, "VALIDACION", "La matrícula y la especialidad solo corresponden a asesores.", { campos: foreign });
         }
       }
       if (db.usuarios.some((item) => item.email.toLowerCase() === String(body.email).toLowerCase())) {
@@ -574,7 +574,7 @@ const routes = [
         throw new HttpError(422, "VALIDACION", "El archivo debe ser una imagen JPEG, PNG o WebP.", { campos: ["archivo"] });
       }
       if (file.size > TICKET_MAX_BYTES) {
-        throw new HttpError(422, "VALIDACION", "El archivo supera el tamano maximo de 5 MB.", { campos: ["archivo"] });
+        throw new HttpError(422, "VALIDACION", "El archivo supera el tamaño máximo de 5 MB.", { campos: ["archivo"] });
       }
       const ocrFails = file.name.toLowerCase().includes(OCR_FAILURE_MARKER);
 
@@ -616,7 +616,7 @@ const routes = [
     handler: ({ user, params }) => {
       const recommendation = db.recomendaciones_financieras.find((item) => item.id === params.id && item.cliente_id === user.id);
       if (!recommendation) {
-        throw new HttpError(404, "NO_ENCONTRADO", "Recomendacion no encontrada.");
+        throw new HttpError(404, "NO_ENCONTRADO", "Recomendación no encontrada.");
       }
       if (!recommendation.leida) {
         recommendation.leida = true;
@@ -643,14 +643,14 @@ const routes = [
     handler: ({ user, body }) => {
       allowOnly(body, ["cliente_id", "titulo", "mensaje", "tipo", "prioridad"]);
       requireFields(body, ["cliente_id", "titulo", "mensaje", "tipo", "prioridad"]);
-      checkMaxLength(body, "titulo", 120, "El titulo");
+      checkMaxLength(body, "titulo", 120, "El título");
       checkMaxLength(body, "mensaje", 2000, "El mensaje");
       assertAssignedClient(user, body.cliente_id);
       if (!["sugerencia", "alerta", "observacion"].includes(body.tipo)) {
-        throw new HttpError(422, "VALIDACION", "Tipo de recomendacion invalido.", { campos: ["tipo"] });
+        throw new HttpError(422, "VALIDACION", "Tipo de recomendación inválido.", { campos: ["tipo"] });
       }
       if (!["baja", "media", "alta"].includes(body.prioridad)) {
-        throw new HttpError(422, "VALIDACION", "Prioridad invalida.", { campos: ["prioridad"] });
+        throw new HttpError(422, "VALIDACION", "Prioridad inválida.", { campos: ["prioridad"] });
       }
 
       const recommendation = {
@@ -808,10 +808,10 @@ function dispatch({ method, path, query = {}, body = null, token = null }) {
     const userId = token?.startsWith(TOKEN_PREFIX) ? token.slice(TOKEN_PREFIX.length) : null;
     user = db.usuarios.find((item) => item.id === userId) || null;
     if (!user) {
-      throw new HttpError(401, "NO_AUTENTICADO", "La sesion no es valida o expiro.");
+      throw new HttpError(401, "NO_AUTENTICADO", "La sesión no es válida o expiró.");
     }
     if (route.role && user.rol !== route.role) {
-      throw new HttpError(403, "PROHIBIDO", "No tenes permiso para esta accion.");
+      throw new HttpError(403, "PROHIBIDO", "No tenés permiso para esta acción.");
     }
   }
 

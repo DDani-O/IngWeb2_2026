@@ -24,7 +24,7 @@ export class AssignmentsService {
    */
   async assertAssigned(advisorId: string, clientId: string): Promise<void> {
     if (!isUUID(clientId)) {
-      throw forbiddenError("El cliente no esta asignado a este asesor.");
+      throw forbiddenError("El cliente no está asignado a este asesor.");
     }
     const { data, error } = await this.supabase
       .from("asignaciones_de_clientes")
@@ -37,10 +37,10 @@ export class AssignmentsService {
 
     if (error) {
       this.logger.error(`asignaciones_de_clientes: ${error.message}`);
-      throw internalError("No se pudo verificar la asignacion del cliente.");
+      throw internalError("No se pudo verificar la asignación del cliente.");
     }
     if (!data) {
-      throw forbiddenError("El cliente no esta asignado a este asesor.");
+      throw forbiddenError("El cliente no está asignado a este asesor.");
     }
   }
 

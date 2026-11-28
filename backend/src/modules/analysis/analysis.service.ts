@@ -285,8 +285,8 @@ export class AnalysisService {
         .range(from, from + PAGE_SIZE - 1);
 
       if (error) {
-        this.logger.error(`gastos analisis: ${error.message}`);
-        throw internalError("No se pudo calcular el analisis de consumo.");
+        this.logger.error(`gastos análisis: ${error.message}`);
+        throw internalError("No se pudo calcular el análisis de consumo.");
       }
 
       (data ?? []).forEach((row) =>
@@ -310,7 +310,7 @@ export class AnalysisService {
       .select("id, nombre");
     if (error) {
       this.logger.error(`categorias_de_gasto: ${error.message}`);
-      throw internalError("No se pudo calcular el analisis de consumo.");
+      throw internalError("No se pudo calcular el análisis de consumo.");
     }
     return data ?? [];
   }
@@ -324,7 +324,7 @@ export class AnalysisService {
 
     if (error) {
       this.logger.error(`perfiles_de_gasto: ${error.message}`);
-      throw internalError("No se pudo calcular el analisis de consumo.");
+      throw internalError("No se pudo calcular el análisis de consumo.");
     }
 
     return (data ?? []).flatMap((row) => {

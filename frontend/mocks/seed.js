@@ -10,7 +10,7 @@
 const MOCK_PASSWORD = "Fintrack2026*";
 
 /** Subir al cambiar la forma de los datos: fuerza a regenerar la base guardada en localStorage. */
-export const SEED_VERSION = 4;
+export const SEED_VERSION = 5;
 
 /** Mismo catálogo que la BD (migraciones 0006 y 0018: nombres e íconos). */
 const CATEGORIAS = [
@@ -28,13 +28,13 @@ const CATEGORIAS = [
 
 /** Comercios típicos y monto base (ARS) por categoría. */
 const COMERCIOS_POR_CATEGORIA = {
-  "cat-alimentacion": { base: 9000, comercios: ["Supermercado Central", "Verduleria Don Jose", "Cafe Estacion", "Restaurante La Cocina"] },
-  "cat-transporte": { base: 3000, comercios: ["Subte Linea B", "Uber", "YPF"] },
+  "cat-alimentacion": { base: 9000, comercios: ["Supermercado Central", "Verduleria Don José", "Café Estación", "Restaurante La Cocina"] },
+  "cat-transporte": { base: 3000, comercios: ["Subte Línea B", "Uber", "YPF"] },
   "cat-servicios": { base: 12000, comercios: ["Edenor", "Metrogas", "Personal"] },
   "cat-entretenimiento": { base: 7000, comercios: ["Cine Hoyts", "Bar El Patio", "Teatro Gran Rex"] },
-  "cat-salud": { base: 5500, comercios: ["Farmacia Sur", "Optica Vision"] },
-  "cat-educacion": { base: 4500, comercios: ["Libreria Centro", "Udemy"] },
-  "cat-hogar": { base: 8000, comercios: ["Easy", "Sodimac", "Ferreteria El Tornillo"] },
+  "cat-salud": { base: 5500, comercios: ["Farmacia Sur", "Óptica Visión"] },
+  "cat-educacion": { base: 4500, comercios: ["Librería Centro", "Udemy"] },
+  "cat-hogar": { base: 8000, comercios: ["Easy", "Sodimac", "Ferretería El Tornillo"] },
   "cat-ropa": { base: 15000, comercios: ["Zara", "Falabella", "Dexter"] },
   "cat-suscripciones": { base: 3200, comercios: ["Netflix", "Spotify", "Disney+"] },
   "cat-otros": { base: 6000, comercios: ["Mercado Libre", "Kiosco 24hs"] },
@@ -50,13 +50,13 @@ const ARQUETIPOS = {
 const ASESOR_ID = "ase-001";
 
 const CLIENTES = [
-  { id: "cli-001", nombre: "Juan Perez", email: "cliente@fintrack.local", arquetipo: "equilibrado", escala: 1, gastosPorMes: 14, pico: "cat-alimentacion", ocupacion: "Disenador UX", ingreso: 285000, objetivo: "Juntar un fondo de emergencia de 3 meses de gastos" },
-  { id: "cli-002", nombre: "Carlos Gonzalez", email: "carlos@fintrack.local", arquetipo: "gastador", escala: 1.3, gastosPorMes: 16, pico: "cat-entretenimiento", ocupacion: "Comerciante", ingreso: 320000, objetivo: "Ordenar mis gastos de salidas" },
-  { id: "cli-003", nombre: "Fernanda Lopez", email: "fernanda@fintrack.local", arquetipo: "ahorrista", escala: 0.8, gastosPorMes: 11, pico: null, ocupacion: "Docente", ingreso: 210000, objetivo: "Comprar un auto usado" },
-  { id: "cli-004", nombre: "Laura Martinez", email: "laura@fintrack.local", arquetipo: "equilibrado", escala: 1.1, gastosPorMes: 13, pico: null, ocupacion: "Contadora", ingreso: 340000, objetivo: "Viajar en vacaciones sin endeudarme" },
+  { id: "cli-001", nombre: "Juan Pérez", email: "cliente@fintrack.local", arquetipo: "equilibrado", escala: 1, gastosPorMes: 14, pico: "cat-alimentacion", ocupacion: "Diseñador UX", ingreso: 285000, objetivo: "Juntar un fondo de emergencia de 3 meses de gastos" },
+  { id: "cli-002", nombre: "Carlos González", email: "carlos@fintrack.local", arquetipo: "gastador", escala: 1.3, gastosPorMes: 16, pico: "cat-entretenimiento", ocupacion: "Comerciante", ingreso: 320000, objetivo: "Ordenar mis gastos de salidas" },
+  { id: "cli-003", nombre: "Fernanda López", email: "fernanda@fintrack.local", arquetipo: "ahorrista", escala: 0.8, gastosPorMes: 11, pico: null, ocupacion: "Docente", ingreso: 210000, objetivo: "Comprar un auto usado" },
+  { id: "cli-004", nombre: "Laura Martínez", email: "laura@fintrack.local", arquetipo: "equilibrado", escala: 1.1, gastosPorMes: 13, pico: null, ocupacion: "Contadora", ingreso: 340000, objetivo: "Viajar en vacaciones sin endeudarme" },
   { id: "cli-005", nombre: "Sofia Torres", email: "sofia@fintrack.local", arquetipo: "gastador", escala: 1.1, gastosPorMes: 15, pico: "cat-otros", ocupacion: "Estudiante", ingreso: 150000, objetivo: "Llegar a fin de mes" },
-  { id: "cli-006", nombre: "Martin Diaz", email: "martin@fintrack.local", arquetipo: "gastador", escala: 1.5, gastosPorMes: 15, pico: "cat-suscripciones", ocupacion: "Programador", ingreso: 450000, objetivo: "Invertir parte del sueldo" },
-  { id: "cli-007", nombre: "Lucia Romero", email: "lucia@fintrack.local", arquetipo: "ahorrista", escala: 0.9, gastosPorMes: 10, pico: null, ocupacion: "Enfermera", ingreso: 230000, objetivo: "Ahorrar para una mudanza" },
+  { id: "cli-006", nombre: "Martín Diaz", email: "martin@fintrack.local", arquetipo: "gastador", escala: 1.5, gastosPorMes: 15, pico: "cat-suscripciones", ocupacion: "Programador", ingreso: 450000, objetivo: "Invertir parte del sueldo" },
+  { id: "cli-007", nombre: "Lucía Romero", email: "lucia@fintrack.local", arquetipo: "ahorrista", escala: 0.9, gastosPorMes: 10, pico: null, ocupacion: "Enfermera", ingreso: 230000, objetivo: "Ahorrar para una mudanza" },
   { id: "cli-008", nombre: "Diego Castro", email: "diego@fintrack.local", arquetipo: "equilibrado", escala: 1, gastosPorMes: 12, pico: null, ocupacion: "Arquitecto", ingreso: 300000, objetivo: "Reducir gastos fijos" },
 ];
 
@@ -173,7 +173,7 @@ export function buildSeed(today = new Date()) {
       email: "asesor@fintrack.local",
       password: MOCK_PASSWORD,
       rol: "asesor",
-      nombre_completo: "Maria Rodriguez",
+      nombre_completo: "María Rodríguez",
       biografia: "",
       foto_perfil_url: null,
       estado: "activo",
@@ -204,7 +204,7 @@ export function buildSeed(today = new Date()) {
       usuario_id: ASESOR_ID,
       matricula: "A-12345",
       especialidad: "Finanzas personales",
-      descripcion: "Acompano a clientes en presupuesto mensual y control de gastos.",
+      descripcion: "Acompaño a clientes en presupuesto mensual y control de gastos.",
       // La BD limita los clientes activos por asesor (por defecto 5); la demo tiene 8.
       capacidad_maxima: 10,
     },
@@ -236,14 +236,14 @@ export function buildSeed(today = new Date()) {
   });
 
   const recomendaciones_financieras = [
-    rec("rec-001", "cli-001", 2, { origen: "asesor", tipo: "sugerencia", prioridad: "alta", titulo: "Reduce gastos en streaming", mensaje: "Tenes varias suscripciones activas que suman un monto importante por mes. Revisalas y quedate solo con las que usas." }),
-    rec("rec-002", "cli-001", 4, { origen: "sistema", tipo: "alerta", prioridad: "alta", titulo: "Gasto elevado en alimentacion", mensaje: "Registraste un gasto en alimentacion muy por encima de tu promedio. Planificar las compras de la semana ayuda a bajar este rubro." }),
-    rec("rec-003", "cli-001", 9, { origen: "asesor", tipo: "sugerencia", prioridad: "media", titulo: "Revisa tus suscripciones", mensaje: "Algunas suscripciones podrian estar duplicadas. Una limpieza mensual evita pagos que no usas." }),
-    rec("rec-004", "cli-001", 18, { origen: "sistema", tipo: "observacion", prioridad: "baja", titulo: "Transporte estable", mensaje: "Tu gasto en transporte se mantuvo estable los ultimos meses. Combinar transporte publico y compartido puede reducirlo un poco mas." }),
-    { ...rec("rec-005", "cli-001", 40, { origen: "asesor", tipo: "observacion", prioridad: "media", titulo: "Buen ritmo de ahorro", mensaje: "Separaste un porcentaje fijo de tus ingresos durante seis semanas seguidas. Mantener ese habito te da un colchon para imprevistos." }), leida: true, leida_en: createdAt(38) },
+    rec("rec-001", "cli-001", 2, { origen: "asesor", tipo: "sugerencia", prioridad: "alta", titulo: "Reduce gastos en streaming", mensaje: "Tenés varias suscripciones activas que suman un monto importante por mes. Revisalas y quedate solo con las que usas." }),
+    rec("rec-002", "cli-001", 4, { origen: "sistema", tipo: "alerta", prioridad: "alta", titulo: "Gasto elevado en alimentación", mensaje: "Registraste un gasto en alimentación muy por encima de tu promedio. Planificar las compras de la semana ayuda a bajar este rubro." }),
+    rec("rec-003", "cli-001", 9, { origen: "asesor", tipo: "sugerencia", prioridad: "media", titulo: "Revisa tus suscripciones", mensaje: "Algunas suscripciones podrían estar duplicadas. Una limpieza mensual evita pagos que no usas." }),
+    rec("rec-004", "cli-001", 18, { origen: "sistema", tipo: "observacion", prioridad: "baja", titulo: "Transporte estable", mensaje: "Tu gasto en transporte se mantuvo estable los últimos meses. Combinar transporte publico y compartido puede reducirlo un poco más." }),
+    { ...rec("rec-005", "cli-001", 40, { origen: "asesor", tipo: "observacion", prioridad: "media", titulo: "Buen ritmo de ahorro", mensaje: "Separaste un porcentaje fijo de tus ingresos durante seis semanas seguidas. Mantener ese habito te da un colchón para imprevistos." }), leida: true, leida_en: createdAt(38) },
     rec("rec-006", "cli-005", 1, { origen: "asesor", tipo: "sugerencia", prioridad: "alta", titulo: "Implementa un presupuesto semanal", mensaje: "Definir un monto semanal para gastos varios te ayuda a llegar a fin de mes." }),
     rec("rec-007", "cli-002", 3, { origen: "asesor", tipo: "alerta", prioridad: "alta", titulo: "Gasto elevado en entretenimiento", mensaje: "Este mes tu gasto en salidas supera ampliamente tu promedio." }),
-    { ...rec("rec-008", "cli-004", 12, { origen: "asesor", tipo: "observacion", prioridad: "media", titulo: "Manten tu ahorro consistente", mensaje: "Vas muy bien con tu objetivo de viaje. Segui separando el mismo monto cada mes." }), leida: true, leida_en: createdAt(10) },
+    { ...rec("rec-008", "cli-004", 12, { origen: "asesor", tipo: "observacion", prioridad: "media", titulo: "Mantené tu ahorro consistente", mensaje: "Vas muy bien con tu objetivo de viaje. Seguí separando el mismo monto cada mes." }), leida: true, leida_en: createdAt(10) },
   ];
 
   return {

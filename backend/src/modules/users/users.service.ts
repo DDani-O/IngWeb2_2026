@@ -179,7 +179,7 @@ export class UsersService {
         throw new ApiException(
           HttpStatus.CONFLICT,
           "MATRICULA_DUPLICADA",
-          "La matricula ya esta registrada.",
+          "La matrícula ya está registrada.",
         );
       }
       this.logger.error(`perfil update: ${profileError.message}`);

@@ -71,17 +71,17 @@ export const ExpenseField = {
     rules(
       IsNumber(
         { maxDecimalPlaces: 2, allowNaN: false, allowInfinity: false },
-        { message: "El monto debe ser un numero con hasta 2 decimales." },
+        { message: "El monto debe ser un número con hasta 2 decimales." },
       ),
       IsPositive({ message: "El monto debe ser mayor a cero." }),
     ),
-  categoria: () => IsUUID(undefined, { message: "La categoria no existe." }),
+  categoria: () => IsUUID(undefined, { message: "La categoría no existe." }),
   descripcion: () =>
     rules(
       Trim(),
-      IsString({ message: "La descripcion debe ser texto." }),
+      IsString({ message: "La descripción debe ser texto." }),
       MaxLength(500, {
-        message: "La descripcion no puede superar los 500 caracteres.",
+        message: "La descripción no puede superar los 500 caracteres.",
       }),
     ),
   origen: () =>

@@ -54,7 +54,7 @@ export class EditarGastoPage extends PageController {
     this.element.querySelector("#editExpenseInfo").innerHTML = keyValueList({
       items: [
         { label: "Origen", value: badge({ text: EXPENSE_ORIGINS[expense.origin] || expense.origin, tone: expense.origin === "ticket" ? "success" : "neutral" }) },
-        { label: "Categoria actual", value: expense.category },
+        { label: "Categoría actual", value: expense.category },
         { label: "Monto", value: formatCurrency(expense.amount) },
         { label: "Fecha", value: formatDate(expense.date) },
         { label: "Registrado", value: expense.createdAt ? formatDate(expense.createdAt) : "-" },

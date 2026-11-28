@@ -45,7 +45,7 @@ export class PatronesPage extends PageController {
         tone: dominant.percentage >= 40 ? "warning" : "success",
         emoji: "🏷️",
         title: `${dominant.name} concentra el ${dominant.percentage}% de tus gastos`,
-        description: dominant.percentage >= 40 ? "Es la categoria donde mas impacto tiene cualquier ajuste." : "Tus gastos estan bien repartidos entre categorias.",
+        description: dominant.percentage >= 40 ? "Es la categoría donde más impacto tiene cualquier ajuste." : "Tus gastos están bien repartidos entre categorías.",
       });
     }
 
@@ -53,8 +53,8 @@ export class PatronesPage extends PageController {
       insights.push({
         tone: "info",
         emoji: "🏪",
-        title: `Tu comercio mas frecuente es ${analysis.mostFrequentMerchant.merchant}`,
-        description: `Registraste ${analysis.mostFrequentMerchant.count} ${analysis.mostFrequentMerchant.count === 1 ? "compra" : "compras"} ahi.`,
+        title: `Tu comercio más frecuente es ${analysis.mostFrequentMerchant.merchant}`,
+        description: `Registraste ${analysis.mostFrequentMerchant.count} ${analysis.mostFrequentMerchant.count === 1 ? "compra" : "compras"} ahí.`,
       });
     }
 
@@ -62,19 +62,19 @@ export class PatronesPage extends PageController {
       insights.push({
         tone: "info",
         emoji: "📅",
-        title: `Gastas mas los ${formatWeekday(analysis.peakWeekday)}`,
-        description: "Es el dia de la semana con mayor gasto acumulado.",
+        title: `Gastas más los ${formatWeekday(analysis.peakWeekday)}`,
+        description: "Es el día de la semana con mayor gasto acumulado.",
       });
     }
 
     if (!analysis.expenseCount) {
       // Sin gastos en el período no hay patrón que evaluar: nada de "todo en orden".
-      insights.push({ tone: "info", emoji: "💡", title: "Todavia no hay gastos en el periodo analizado", description: "Carga gastos (manuales o con un ticket) para ver tus patrones de consumo." });
+      insights.push({ tone: "info", emoji: "💡", title: "Todavía no hay gastos en el periodo analizado", description: "Carga gastos (manuales o con un ticket) para ver tus patrones de consumo." });
     } else {
       insights.push(
         analysis.unusualExpenses.length
-          ? { tone: "warning", emoji: "⚠️", title: `${analysis.unusualExpenses.length} gasto(s) inusual(es) en los ultimos 30 dias`, description: "Revisalos en la seccion de gastos inusuales." }
-          : { tone: "success", emoji: "✅", title: "Sin gastos inusuales", description: "Tus gastos recientes estan dentro de tu patron habitual." }
+          ? { tone: "warning", emoji: "⚠️", title: `${analysis.unusualExpenses.length} gasto(s) inusual(es) en los últimos 30 días`, description: "Revisalos en la sección de gastos inusuales." }
+          : { tone: "success", emoji: "✅", title: "Sin gastos inusuales", description: "Tus gastos recientes están dentro de tu patrón habitual." }
       );
     }
 
@@ -85,8 +85,8 @@ export class PatronesPage extends PageController {
     this.element.querySelector("#patternsStats").innerHTML = html`
       ${statCard({ label: "Gasto promedio mensual", emoji: "📊", value: analysis.monthlyAverage, format: "currency", subtitle: "Meses completos anteriores con gastos" })}
       ${statCard({ label: "Gasto del mes", emoji: "💸", value: analysis.totalThisMonth, format: "currency", subtitle: "Mes en curso", trend: { value: analysis.changeVsPreviousMonth, label: "vs. mes anterior" } })}
-      ${statCard({ label: "Dia de mayor gasto", emoji: "📅", value: analysis.peakWeekday === null ? "--" : formatWeekday(analysis.peakWeekday), format: "text", subtitle: "Periodo analizado" })}
-      ${statCard({ label: "Gastos inusuales", emoji: "🔎", value: analysis.unusualExpenses.length, subtitle: "Ultimos 30 dias" })}
+      ${statCard({ label: "Día de mayor gasto", emoji: "📅", value: analysis.peakWeekday === null ? "--" : formatWeekday(analysis.peakWeekday), format: "text", subtitle: "Periodo analizado" })}
+      ${statCard({ label: "Gastos inusuales", emoji: "🔎", value: analysis.unusualExpenses.length, subtitle: "Últimos 30 días" })}
     `;
   }
 
@@ -100,7 +100,7 @@ export class PatronesPage extends PageController {
             trailing: `${item.percentage}%`,
           })
         )}`
-      : emptyState({ icon: "fa-layer-group", title: "Todavia no hay gastos registrados" });
+      : emptyState({ icon: "fa-layer-group", title: "Todavía no hay gastos registrados" });
   }
 
   _renderUnusualList(unusualExpenses) {

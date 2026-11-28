@@ -14,7 +14,7 @@ import { Trim, TrimLowercase } from "../../../common/validation/transforms";
 
 /** Misma regla que `isStrongPassword` del front: mayúscula y número (ASCII). */
 const PASSWORD_RULE_MESSAGE =
-  "La contrasena debe tener al menos 8 caracteres, una mayuscula y un numero.";
+  "La contraseña debe tener al menos 8 caracteres, una mayúscula y un número.";
 
 /** POST /auth/register (contrato §3.1, backend/README.md). `matricula` y `especialidad` son obligatorios para asesores. */
 export class RegisterDto {
@@ -25,15 +25,15 @@ export class RegisterDto {
   nombre_completo!: string;
 
   @TrimLowercase()
-  @IsEmail({}, { message: "El email no es valido." })
+  @IsEmail({}, { message: "El email no es válido." })
   email!: string;
 
-  @IsString({ message: "La contrasena es obligatoria." })
+  @IsString({ message: "La contraseña es obligatoria." })
   @MinLength(8, { message: PASSWORD_RULE_MESSAGE })
   @Matches(/[A-Z]/, { message: PASSWORD_RULE_MESSAGE })
   @Matches(/\d/, { message: PASSWORD_RULE_MESSAGE })
   @MaxLength(72, {
-    message: "La contrasena no puede superar los 72 caracteres.",
+    message: "La contraseña no puede superar los 72 caracteres.",
   })
   password!: string;
 
@@ -44,10 +44,10 @@ export class RegisterDto {
     (dto: RegisterDto) => dto.rol === "asesor" || dto.matricula !== undefined,
   )
   @Trim()
-  @IsString({ message: "La matricula es obligatoria para asesores." })
-  @IsNotEmpty({ message: "La matricula es obligatoria para asesores." })
+  @IsString({ message: "La matrícula es obligatoria para asesores." })
+  @IsNotEmpty({ message: "La matrícula es obligatoria para asesores." })
   @MaxLength(60, {
-    message: "La matricula no puede superar los 60 caracteres.",
+    message: "La matrícula no puede superar los 60 caracteres.",
   })
   matricula?: string;
 

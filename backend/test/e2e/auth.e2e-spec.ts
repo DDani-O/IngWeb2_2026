@@ -125,7 +125,7 @@ describe("Auth (e2e)", () => {
         expect(res.body).toMatchObject({
           codigo: "VALIDACION",
           mensaje:
-            "La contrasena debe tener al menos 8 caracteres, una mayuscula y un numero.",
+            "La contraseña debe tener al menos 8 caracteres, una mayúscula y un número.",
           detalles: { campos: ["password"] },
         });
       },

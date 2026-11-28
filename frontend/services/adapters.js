@@ -131,7 +131,7 @@ export function toExpense(apiExpense) {
     amount: Number(apiExpense.monto),
     description: apiExpense.descripcion || "",
     categoryId: apiExpense.categoria?.id || null,
-    category: apiExpense.categoria?.nombre || "Sin categoria",
+    category: apiExpense.categoria?.nombre || "Sin categoría",
     origin: apiExpense.origen,
     currency: apiExpense.moneda,
     ticketId: apiExpense.ticket_principal_id || null,

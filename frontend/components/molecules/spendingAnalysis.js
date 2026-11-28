@@ -16,8 +16,8 @@ export function analysisStats(analysis) {
   return html`
     ${statCard({ label: "Gasto del mes", emoji: "💸", value: analysis.totalThisMonth, format: "currency", subtitle: "Mes en curso", trend: { value: analysis.changeVsPreviousMonth, label: "vs. mismo periodo del mes anterior" } })}
     ${statCard({ label: "Promedio mensual", emoji: "📊", value: analysis.monthlyAverage, format: "currency", subtitle: "Meses completos anteriores con gastos" })}
-    ${statCard({ label: "Categoria principal", emoji: "🏷️", value: analysis.dominantCategory?.name || "--", format: "text", subtitle: analysis.dominantCategory ? `${analysis.dominantCategory.percentage}% de los gastos` : "Sin gastos registrados" })}
-    ${statCard({ label: "Gastos inusuales", emoji: "🔎", value: analysis.unusualExpenses.length, subtitle: "Ultimos 30 dias" })}
+    ${statCard({ label: "Categoría principal", emoji: "🏷️", value: analysis.dominantCategory?.name || "--", format: "text", subtitle: analysis.dominantCategory ? `${analysis.dominantCategory.percentage}% de los gastos` : "Sin gastos registrados" })}
+    ${statCard({ label: "Gastos inusuales", emoji: "🔎", value: analysis.unusualExpenses.length, subtitle: "Últimos 30 días" })}
   `;
 }
 
@@ -33,7 +33,7 @@ export function analysisCharts(analysis, { categoryLink = null } = {}) {
 
   return {
     daily: {
-      title: "Gastos por dia (ultimas 2 semanas)",
+      title: "Gastos por día (últimas 2 semanas)",
       icon: "fa-chart-line",
       type: "line",
       valueFormat: "currency",
@@ -41,7 +41,7 @@ export function analysisCharts(analysis, { categoryLink = null } = {}) {
       datasets: [{ label: "Gasto diario", data: analysis.byDay.map((item) => item.amount) }],
     },
     category: {
-      title: "Gastos por categoria",
+      title: "Gastos por categoría",
       icon: "fa-chart-pie",
       type: "doughnut",
       valueFormat: "currency",
@@ -54,7 +54,7 @@ export function analysisCharts(analysis, { categoryLink = null } = {}) {
       icon: "fa-chart-column",
       type: "bar",
       valueFormat: "currency",
-      caption: "Ultimos 7 meses. La linea punteada es el promedio.",
+      caption: "Últimos 7 meses. La línea punteada es el promedio.",
       labels: analysis.byMonth.map((item) => formatMonth(item.month)),
       datasets: [
         { label: "Gasto mensual", data: analysis.byMonth.map((item) => item.amount) },
@@ -88,7 +88,7 @@ export function patternCharts(analysis) {
 
   return {
     category: {
-      title: "Distribucion por categoria",
+      title: "Distribución por categoría",
       icon: "fa-chart-pie",
       type: "doughnut",
       valueFormat: "percent",
@@ -104,7 +104,7 @@ export function patternCharts(analysis) {
       datasets: [{ label: "Gasto mensual", data: analysis.byMonth.map((item) => item.amount) }],
     },
     byCategory: {
-      title: "Evolucion por categoria",
+      title: "Evolución por categoría",
       icon: "fa-chart-line",
       type: "line",
       valueFormat: "currency",
@@ -112,14 +112,14 @@ export function patternCharts(analysis) {
       datasets: topCategories.map((category) => ({ label: category, data: monthlyAmountsOf(analysis, category) })),
     },
     unusual: {
-      title: "Inusual vs. promedio de la categoria",
+      title: "Inusual vs. promedio de la categoría",
       icon: "fa-chart-column",
       type: "bar",
       valueFormat: "currency",
       emptyMessage: "No hay gastos inusuales para comparar.",
       labels: analysis.unusualExpenses.map((item) => item.merchant),
       datasets: [
-        { label: "Promedio de la categoria", data: analysis.unusualExpenses.map((item) => item.categoryAverage) },
+        { label: "Promedio de la categoría", data: analysis.unusualExpenses.map((item) => item.categoryAverage) },
         { label: "Gasto detectado", data: analysis.unusualExpenses.map((item) => item.amount) },
       ],
     },
@@ -132,7 +132,7 @@ export function merchantRanking(ranking) {
     ? html`${ranking.map((merchant, index) =>
         mediaItem({ variant: "accent", leading: html`${index + 1}.`, title: merchant.merchant, subtitle: `${merchant.count} compras`, trailing: formatCurrency(merchant.amount) })
       )}`
-    : emptyState({ icon: "fa-store", title: "Sin comercios todavia", message: "Cuando haya gastos registrados vas a ver aca los comercios mas frecuentes." });
+    : emptyState({ icon: "fa-store", title: "Sin comercios todavía", message: "Cuando haya gastos registrados vas a ver acá los comercios más frecuentes." });
 }
 
 /** Gastos inusuales detectados por el backend (consigna §4.5). */
@@ -145,5 +145,5 @@ export function unusualExpenseList(unusualExpenses) {
           description: `${formatDate(item.date)}: ${formatCurrency(item.amount)} contra un promedio de ${formatCurrency(item.categoryAverage)} (+${item.deviationPercent}%).`,
         })
       )}`
-    : emptyState({ icon: "fa-circle-check", title: "Sin gastos inusuales", message: "No se detectaron gastos fuera del patron en los ultimos 30 dias." });
+    : emptyState({ icon: "fa-circle-check", title: "Sin gastos inusuales", message: "No se detectaron gastos fuera del patrón en los últimos 30 días." });
 }

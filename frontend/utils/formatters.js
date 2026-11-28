@@ -39,7 +39,7 @@ function toLocalDate(dateValue) {
 export function formatDate(dateValue, locale = APP_CONFIG.DEFAULT_LOCALE) {
   const date = toLocalDate(dateValue);
   if (Number.isNaN(date.getTime())) {
-    return "Fecha invalida";
+    return "Fecha inválida";
   }
 
   return new Intl.DateTimeFormat(locale, {

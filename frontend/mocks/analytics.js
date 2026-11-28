@@ -67,7 +67,7 @@ function findUnusualExpenses(expenses, categoriesById, today) {
       return {
         gasto_id: expense.id,
         comercio: expense.comercio,
-        categoria: categoriesById[expense.categoria_id]?.nombre || "Sin categoria",
+        categoria: categoriesById[expense.categoria_id]?.nombre || "Sin categoría",
         fecha_gasto: expense.fecha_gasto,
         monto: expense.monto,
         promedio_categoria: round(average),
@@ -107,7 +107,7 @@ function assignSpendingProfile(expenses, profiles, today) {
 /** Mismo texto que systemProfileReason del back. */
 function systemProfileReason(asignacion) {
   const porcentaje = Math.round(asignacion.participacion * 100);
-  return `Asignado por el sistema: el gasto discrecional fue el ${porcentaje}% de los ultimos 3 meses.`;
+  return `Asignado por el sistema: el gasto discrecional fue el ${porcentaje}% de los últimos 3 meses.`;
 }
 
 /**
@@ -130,7 +130,7 @@ function buildAlerts({ unusual, variation, totalThisMonth, expenseCount }) {
       {
         nivel: "info",
         titulo: "Sin gastos en el periodo analizado",
-        descripcion: `No hay gastos registrados en los ultimos ${MONTHS_IN_SERIES} meses. Carga un gasto (manual o con un ticket) para ver tu analisis.`,
+        descripcion: `No hay gastos registrados en los últimos ${MONTHS_IN_SERIES} meses. Carga un gasto (manual o con un ticket) para ver tu análisis.`,
       },
     ];
   }
@@ -146,24 +146,24 @@ function buildAlerts({ unusual, variation, totalThisMonth, expenseCount }) {
   if (variation !== null && variation > VARIATION_WARNING_PERCENT) {
     alerts.push({
       nivel: "warning",
-      titulo: "Gastas mas que el mes pasado",
-      descripcion: `A esta altura del mes llevas un ${variation}% mas que en el mismo periodo del mes anterior.`,
+      titulo: "Gastas más que el mes pasado",
+      descripcion: `A esta altura del mes llevas un ${variation}% más que en el mismo periodo del mes anterior.`,
     });
   }
 
   if (!alerts.length && !totalThisMonth) {
     alerts.push({
       nivel: "info",
-      titulo: "Todavia no registraste gastos este mes",
-      descripcion: "Cuando cargues los gastos del mes vas a ver como venis respecto del mes anterior.",
+      titulo: "Todavía no registraste gastos este mes",
+      descripcion: "Cuando cargues los gastos del mes vas a ver cómo venís respecto del mes anterior.",
     });
   }
 
   if (!alerts.length) {
     alerts.push({
       nivel: "success",
-      titulo: "Tus gastos estan dentro de lo habitual",
-      descripcion: "No detectamos gastos fuera de tu patron este mes.",
+      titulo: "Tus gastos están dentro de lo habitual",
+      descripcion: "No detectamos gastos fuera de tu patrón este mes.",
     });
   }
 
@@ -217,7 +217,7 @@ export function computeClientAnalysis(db, clientId, today = new Date()) {
   const byCategory = Object.entries(sumBy(periodExpenses, (expense) => expense.categoria_id))
     .map(([categoryId, amount]) => ({
       categoria_id: categoryId,
-      categoria: categoriesById[categoryId]?.nombre || "Sin categoria",
+      categoria: categoriesById[categoryId]?.nombre || "Sin categoría",
       monto: round(amount),
       porcentaje: total ? Math.round((amount / total) * 100) : 0,
     }))
@@ -227,7 +227,7 @@ export function computeClientAnalysis(db, clientId, today = new Date()) {
   months.forEach((month) => {
     const monthExpenses = expenses.filter((expense) => monthKey(expense.fecha_gasto) === month);
     Object.entries(sumBy(monthExpenses, (expense) => expense.categoria_id)).forEach(([categoryId, amount]) => {
-      byMonthCategory.push({ mes: month, categoria: categoriesById[categoryId]?.nombre || "Sin categoria", monto: round(amount) });
+      byMonthCategory.push({ mes: month, categoria: categoriesById[categoryId]?.nombre || "Sin categoría", monto: round(amount) });
     });
   });
 
@@ -318,16 +318,16 @@ export function computeAdvisorSummary(db, advisorId, today = new Date()) {
 
   const alerts = [];
   if (withUnusual.length) {
-    alerts.push({ nivel: "danger", titulo: `${withUnusual.length} clientes con gastos inusuales`, descripcion: "Superaron en mas de un 35% su promedio en alguna categoria." });
+    alerts.push({ nivel: "danger", titulo: `${withUnusual.length} clientes con gastos inusuales`, descripcion: "Superaron en más de un 35% su promedio en alguna categoría." });
   }
   if (inactive.length) {
-    alerts.push({ nivel: "warning", titulo: `${inactive.length} clientes sin actividad reciente`, descripcion: "No registran gastos hace mas de 7 dias." });
+    alerts.push({ nivel: "warning", titulo: `${inactive.length} clientes sin actividad reciente`, descripcion: "No registran gastos hace más de 7 días." });
   }
   if (unreadSent.length) {
-    alerts.push({ nivel: "info", titulo: `${unreadSent.length} recomendaciones sin leer`, descripcion: "Tus clientes todavia no las abrieron." });
+    alerts.push({ nivel: "info", titulo: `${unreadSent.length} recomendaciones sin leer`, descripcion: "Tus clientes todavía no las abrieron." });
   }
   if (!alerts.length) {
-    alerts.push({ nivel: "success", titulo: "Cartera sin alertas", descripcion: "Ningun cliente requiere seguimiento hoy." });
+    alerts.push({ nivel: "success", titulo: "Cartera sin alertas", descripcion: "Ningún cliente requiere seguimiento hoy." });
   }
 
   return {

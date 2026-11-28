@@ -6,9 +6,9 @@ import { IsInt, IsOptional, IsUUID, Max, Min } from "class-validator";
 export class QuerySentRecommendationsDto {
   @IsOptional()
   @Type(() => Number)
-  @IsInt({ message: "El limite debe ser un numero entero." })
-  @Min(1, { message: "El limite debe ser al menos 1." })
-  @Max(100, { message: "El limite no puede superar 100." })
+  @IsInt({ message: "El límite debe ser un número entero." })
+  @Min(1, { message: "El límite debe ser al menos 1." })
+  @Max(100, { message: "El límite no puede superar 100." })
   limite?: number;
 
   @IsOptional()

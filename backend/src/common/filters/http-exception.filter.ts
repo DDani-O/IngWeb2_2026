@@ -16,15 +16,15 @@ const DEFAULTS: Partial<
 > = {
   [HttpStatus.BAD_REQUEST]: {
     codigo: "SOLICITUD_INVALIDA",
-    mensaje: "La solicitud no es valida.",
+    mensaje: "La solicitud no es válida.",
   },
   [HttpStatus.UNAUTHORIZED]: {
     codigo: "NO_AUTENTICADO",
-    mensaje: "La sesion no es valida o expiro.",
+    mensaje: "La sesión no es válida o expiró.",
   },
   [HttpStatus.FORBIDDEN]: {
     codigo: "PROHIBIDO",
-    mensaje: "No tenes permiso para esta accion.",
+    mensaje: "No tenés permiso para esta acción.",
   },
   [HttpStatus.NOT_FOUND]: {
     codigo: "NO_ENCONTRADO",
@@ -95,7 +95,7 @@ export class HttpExceptionFilter implements ExceptionFilter {
         status: HttpStatus.UNPROCESSABLE_ENTITY,
         body: {
           error: true,
-          mensaje: "El archivo supera el tamano maximo de 5 MB.",
+          mensaje: "El archivo supera el tamaño máximo de 5 MB.",
           codigo: "VALIDACION",
           detalles: { campos: ["archivo"] },
         },

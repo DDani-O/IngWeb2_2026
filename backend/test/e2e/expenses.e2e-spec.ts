@@ -73,7 +73,7 @@ describe("Gastos (e2e)", () => {
     gastoId = res.body.id;
   });
 
-  it("POST /expenses valida los datos (422 con los campos)", async () => {
+  it("POST /expenses válida los datos (422 con los campos)", async () => {
     const res = await api(app)
       .post("/expenses")
       .set(auth(cliente))

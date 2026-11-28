@@ -50,7 +50,7 @@ export const DAILY_SERIES_DAYS = 14;
 export const MONTHS_IN_SERIES = 7;
 export const RANKING_SIZE = 5;
 
-const NO_CATEGORY = "Sin categoria";
+const NO_CATEGORY = "Sin categoría";
 const NO_PROFILE = "Sin perfil";
 
 const round = (value: number) => Math.round(value * 100) / 100;
@@ -177,7 +177,7 @@ function buildAlerts(
       {
         nivel: "info",
         titulo: "Sin gastos en el periodo analizado",
-        descripcion: `No hay gastos registrados en los ultimos ${MONTHS_IN_SERIES} meses. Carga un gasto (manual o con un ticket) para ver tu analisis.`,
+        descripcion: `No hay gastos registrados en los últimos ${MONTHS_IN_SERIES} meses. Carga un gasto (manual o con un ticket) para ver tu análisis.`,
       },
     ];
   }
@@ -193,23 +193,23 @@ function buildAlerts(
   if (variation !== null && variation > VARIATION_WARNING_PERCENT) {
     alerts.push({
       nivel: "warning",
-      titulo: "Gastas mas que el mes pasado",
-      descripcion: `A esta altura del mes llevas un ${variation}% mas que en el mismo periodo del mes anterior.`,
+      titulo: "Gastas más que el mes pasado",
+      descripcion: `A esta altura del mes llevas un ${variation}% más que en el mismo periodo del mes anterior.`,
     });
   }
   if (!alerts.length && !totalThisMonth) {
     alerts.push({
       nivel: "info",
-      titulo: "Todavia no registraste gastos este mes",
+      titulo: "Todavía no registraste gastos este mes",
       descripcion:
-        "Cuando cargues los gastos del mes vas a ver como venis respecto del mes anterior.",
+        "Cuando cargues los gastos del mes vas a ver cómo venís respecto del mes anterior.",
     });
   }
   if (!alerts.length) {
     alerts.push({
       nivel: "success",
-      titulo: "Tus gastos estan dentro de lo habitual",
-      descripcion: "No detectamos gastos fuera de tu patron este mes.",
+      titulo: "Tus gastos están dentro de lo habitual",
+      descripcion: "No detectamos gastos fuera de tu patrón este mes.",
     });
   }
   return alerts;
@@ -238,7 +238,7 @@ export function riskLevel(
 /** Texto de `motivo` de una clasificación automática (se guarda y se muestra). */
 export function systemProfileReason(asignacion: AsignacionDePerfil): string {
   const porcentaje = Math.round(asignacion.participacion * 100);
-  return `Asignado por el sistema: el gasto discrecional fue el ${porcentaje}% de los ultimos 3 meses.`;
+  return `Asignado por el sistema: el gasto discrecional fue el ${porcentaje}% de los últimos 3 meses.`;
 }
 
 /**
@@ -508,28 +508,28 @@ export function computeAdvisorSummary(
       nivel: "danger",
       titulo: `${withUnusual.length} clientes con gastos inusuales`,
       descripcion:
-        "Superaron en mas de un 35% su promedio en alguna categoria.",
+        "Superaron en más de un 35% su promedio en alguna categoría.",
     });
   }
   if (inactive.length) {
     alerts.push({
       nivel: "warning",
       titulo: `${inactive.length} clientes sin actividad reciente`,
-      descripcion: "No registran gastos hace mas de 7 dias.",
+      descripcion: "No registran gastos hace más de 7 días.",
     });
   }
   if (unreadSent.length) {
     alerts.push({
       nivel: "info",
       titulo: `${unreadSent.length} recomendaciones sin leer`,
-      descripcion: "Tus clientes todavia no las abrieron.",
+      descripcion: "Tus clientes todavía no las abrieron.",
     });
   }
   if (!alerts.length) {
     alerts.push({
       nivel: "success",
       titulo: "Cartera sin alertas",
-      descripcion: "Ningun cliente requiere seguimiento hoy.",
+      descripcion: "Ningún cliente requiere seguimiento hoy.",
     });
   }
 

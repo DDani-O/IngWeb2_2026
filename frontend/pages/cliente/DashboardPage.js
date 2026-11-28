@@ -69,7 +69,7 @@ export class DashboardPage extends PageController {
     this.element.querySelector("#dashboardProfile").innerHTML = infoCard({
       highlight: true,
       icon: "fa-user-shield",
-      title: profile ? `Perfil activo: ${profile.name}` : "Todavia no tenes un perfil asignado",
+      title: profile ? `Perfil activo: ${profile.name}` : "Todavía no tenés un perfil asignado",
       subtitle: content?.description || profile?.description || "El sistema te asigna un perfil cuando registras tus primeros gastos.",
       body: html`<div class="tag-list">
         ${profile?.origin === "asesor" ? badge({ text: "Asignado por tu asesor", tone: "info", icon: "fa-user-tie", title: profile.reason || null }) : ""}
@@ -86,7 +86,7 @@ export class DashboardPage extends PageController {
         title,
         icon,
         subtitle,
-        body: items.length ? keyValueList({ items }) : html`<p class="text-muted">Sin datos todavia.</p>`,
+        body: items.length ? keyValueList({ items }) : html`<p class="text-muted">Sin datos todavía.</p>`,
         // Detalle o análisis desde el dashboard: pestaña nueva (ver core/TabRegistry.js).
         footer: button({ label: "Ver detalle", variant: "ghost", size: "sm", href: buildHash(route), newTab: true }),
       });
@@ -102,12 +102,12 @@ export class DashboardPage extends PageController {
       ${summary({
         title: "Recomendaciones",
         icon: "fa-lightbulb",
-        subtitle: unread.length ? `${unread.length} sin leer` : "Estas al dia",
+        subtitle: unread.length ? `${unread.length} sin leer` : "Estás al día",
         items: unread.slice(0, SUMMARY_ITEMS).map((item) => ({ label: item.title, value: badge({ text: recommendationLabels.priority(item.priority), tone: PRIORITY_TONES[item.priority] }) })),
         route: ROUTES.CLIENT_RECOMENDACIONES,
       })}
       ${summary({
-        title: "Ultimos Gastos",
+        title: "Últimos Gastos",
         icon: "fa-clock-rotate-left",
         subtitle: "Movimientos recientes",
         items: recentExpenses.map((item) => ({ label: item.merchant, value: formatCurrency(item.amount) })),
@@ -122,7 +122,7 @@ export class DashboardPage extends PageController {
 
   _renderCharts(analysis) {
     const charts = analysisCharts(analysis, {
-      categoryLink: { href: buildHash(ROUTES.CLIENT_PATRONES), label: "Ver mas detalles en Patrones de Consumo", newTab: true },
+      categoryLink: { href: buildHash(ROUTES.CLIENT_PATRONES), label: "Ver más detalles en Patrones de Consumo", newTab: true },
     });
 
     this._showCharts({

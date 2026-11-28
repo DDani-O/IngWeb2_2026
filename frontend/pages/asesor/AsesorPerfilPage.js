@@ -12,8 +12,8 @@ const ADVISOR_PROFILE_FIELDS = [
   { name: "fullName", label: "Nombre completo", required: true, width: "half", inputAttrs: { maxlength: 120, autocomplete: "name" } },
   { name: "email", label: "Email", type: "email", readonly: true, width: "half", hint: "Es el email de acceso a la cuenta." },
   { name: "specialty", label: "Especialidad", required: true, width: "half", inputAttrs: { maxlength: 120 } },
-  { name: "licenseNumber", label: "Matricula", required: true, width: "half", inputAttrs: { maxlength: 60 } },
-  { name: "description", label: "Descripcion profesional", type: "textarea", inputAttrs: { rows: 3, maxlength: 500 } },
+  { name: "licenseNumber", label: "Matrícula", required: true, width: "half", inputAttrs: { maxlength: 60 } },
+  { name: "description", label: "Descripción profesional", type: "textarea", inputAttrs: { rows: 3, maxlength: 500 } },
 ];
 
 /**
@@ -60,7 +60,7 @@ export class AsesorPerfilPage extends PageController {
       email: user.email,
       items: [
         { label: "Especialidad", value: advisor.specialty },
-        { label: "Matricula", value: advisor.licenseNumber },
+        { label: "Matrícula", value: advisor.licenseNumber },
         { label: "Clientes asignados", value: String(advisor.assignedClients ?? 0) },
         { label: "Miembro desde", value: user.createdAt ? new Date(user.createdAt).toLocaleDateString("es-AR", { month: "long", year: "numeric" }) : "-" },
       ],

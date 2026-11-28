@@ -19,9 +19,9 @@ export type ExpenseSort = (typeof EXPENSE_SORTS)[number];
 export class QueryExpensesDto {
   @IsOptional()
   @Trim()
-  @IsString({ message: "La busqueda debe ser texto." })
+  @IsString({ message: "La búsqueda debe ser texto." })
   @MaxLength(100, {
-    message: "La busqueda no puede superar los 100 caracteres.",
+    message: "La búsqueda no puede superar los 100 caracteres.",
   })
   busqueda?: string;
 
@@ -49,8 +49,8 @@ export class QueryExpensesDto {
 
   @IsOptional()
   @Type(() => Number)
-  @IsInt({ message: "El limite debe ser un numero entero." })
-  @Min(1, { message: "El limite debe ser al menos 1." })
-  @Max(1000, { message: "El limite no puede superar 1000." })
+  @IsInt({ message: "El límite debe ser un número entero." })
+  @Min(1, { message: "El límite debe ser al menos 1." })
+  @Max(1000, { message: "El límite no puede superar 1000." })
   limite?: number;
 }

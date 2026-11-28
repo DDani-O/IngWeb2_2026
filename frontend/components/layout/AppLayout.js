@@ -158,7 +158,7 @@ export class AppLayout extends Component {
               <i class="fa-solid fa-right-from-bracket"></i>
               Salir
             </button>
-            <button class="navbar-icon-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#${OFFCANVAS_ID}" aria-controls="${OFFCANVAS_ID}" aria-label="Abrir navegacion">
+            <button class="navbar-icon-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#${OFFCANVAS_ID}" aria-controls="${OFFCANVAS_ID}" aria-label="Abrir navegación">
               <i class="fa-solid fa-bars"></i>
             </button>
           </div>
@@ -178,8 +178,8 @@ export class AppLayout extends Component {
         <div class="offcanvas-body d-flex flex-column gap-2">
           ${this._userCard(config, fullName)}
 
-          <p class="sidebar-section-title mt-2">Navegacion</p>
-          <nav aria-label="Navegacion principal">${this._links(config.navigation)}</nav>
+          <p class="sidebar-section-title mt-2">Navegación</p>
+          <nav aria-label="Navegación principal">${this._links(config.navigation)}</nav>
 
           <p class="sidebar-section-title mt-2">Acciones</p>
           <nav aria-label="Acciones de cuenta">${this._links(config.actions)}</nav>

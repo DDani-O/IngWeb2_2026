@@ -278,11 +278,11 @@ export class Router {
 
     const title = document.createElement("h1");
     title.className = "placeholder-title";
-    title.textContent = "No pudimos cargar esta seccion";
+    title.textContent = "No pudimos cargar esta sección";
 
     const description = document.createElement("p");
     description.className = "placeholder-description";
-    description.textContent = `${error?.message || "Error desconocido"}. Recarga la pagina para reintentar.`;
+    description.textContent = `${error?.message || "Error desconocido"}. Recarga la página para reintentar.`;
 
     card.append(title, description);
     container.append(card);

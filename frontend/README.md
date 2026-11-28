@@ -96,6 +96,7 @@ Rigen dos reglas de comunicación: **los datos bajan por props y los avisos sube
 | Organismo | `ChartCard` | `title, icon, type (bar·line·doughnut·pie), labels, datasets, valueFormat, height, caption, link` |
 | Organismo | `Modal` + `confirmDialog()` | `title, size, body, footer` → `modal-close`; `confirmDialog()` devuelve `Promise<boolean>` |
 | Organismo | `ViewToggle` | `modes, value, label` → `view-change {value}` |
+| Organismo | `ClientList` | `clients, actions (href?), header, announceHeader, empty, caption, label` → `client-action {action, id, client}`; compone `clientCard`, `DataTable` y `ViewToggle` (dashboard y clientes del asesor) |
 | Organismo | `RecommendationForm` · `RecommendationDialog` | `recipients, selectedId` → `recommendation-submit` · modal con el formulario |
 | Organismo | `ProfileForm` | `fields, values, idPrefix, extraActions` → `profile-submit`, `profile-reset` |
 | Organismo | `ExpenseForm` · `TicketUploader` | formulario de gasto · `accept, maxSizeMb` → `ticket-analyze {file}` (click, teclado y arrastrar) |

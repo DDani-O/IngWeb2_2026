@@ -31,7 +31,7 @@ export function clientCard({ client, actions = [] } = {}) {
       ${keyValueList({
         variant: "boxed",
         items: [
-          { label: "Ultimo gasto", value: formatDaysAgo(client.lastExpenseDate) },
+          { label: "Último gasto", value: formatDaysAgo(client.lastExpenseDate) },
           { label: "Promedio mensual", value: formatCurrency(client.monthlyAverage) },
           { label: "Vs. mes anterior", value: trend({ value: client.changePercent }) },
         ],
@@ -50,7 +50,7 @@ export function clientCard({ client, actions = [] } = {}) {
 export const CLIENT_TABLE_COLUMNS = [
   { key: "fullName", label: "Cliente", render: (client) => html`<span class="d-inline-flex align-items-center gap-2">${avatar({ name: client.fullName, size: "sm" })}${client.fullName}</span>` },
   { key: "profile", label: "Perfil", render: (client) => client.spendingProfile?.name || "Sin perfil" },
-  { key: "lastExpenseDate", label: "Ultimo gasto", render: (client) => formatDaysAgo(client.lastExpenseDate) },
+  { key: "lastExpenseDate", label: "Último gasto", render: (client) => formatDaysAgo(client.lastExpenseDate) },
   { key: "monthlyAverage", label: "Promedio", align: "end", render: (client) => formatCurrency(client.monthlyAverage) },
   { key: "changePercent", label: "Vs. mes anterior", render: (client) => trend({ value: client.changePercent }) },
   {

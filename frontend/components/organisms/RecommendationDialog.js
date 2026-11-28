@@ -12,7 +12,7 @@ import { RecommendationForm } from "./RecommendationForm.js";
  * Métodos: open(clientId?), close(), setRecipients(list), setBusy(bool).
  */
 export class RecommendationDialog extends Component {
-  static DEFAULTS = { recipients: [], title: "Nueva recomendacion", idPrefix: "recommendationDialog" };
+  static DEFAULTS = { recipients: [], title: "Nueva recomendación", idPrefix: "recommendationDialog" };
 
   render() {
     this.element.replaceChildren();

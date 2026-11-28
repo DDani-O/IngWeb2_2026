@@ -32,11 +32,11 @@ export function validateLoginForm(formData) {
   const errors = [];
 
   if (!isValidEmail(formData.email)) {
-    errors.push("Ingresa un email valido.");
+    errors.push("Ingresa un email válido.");
   }
 
   if (!isRequired(formData.password)) {
-    errors.push("La contrasena es obligatoria.");
+    errors.push("La contraseña es obligatoria.");
   }
 
   return {
@@ -57,26 +57,26 @@ export function validateRegisterForm(formData) {
   }
 
   if (!isValidEmail(formData.email)) {
-    errors.push("Ingresa un email valido.");
+    errors.push("Ingresa un email válido.");
   }
 
   if (!isStrongPassword(formData.password)) {
     errors.push(
-      "La contrasena debe tener al menos 8 caracteres, una mayuscula y un numero."
+      "La contraseña debe tener al menos 8 caracteres, una mayúscula y un número."
     );
   }
 
   if (formData.password !== formData.confirmPassword) {
-    errors.push("Las contrasenas no coinciden.");
+    errors.push("Las contraseñas no coinciden.");
   }
 
   if (!formData.acceptTerms) {
-    errors.push("Debes aceptar terminos y condiciones.");
+    errors.push("Debes aceptar términos y condiciones.");
   }
 
   if (formData.role === "asesor") {
     if (!isRequired(formData.licenseNumber)) {
-      errors.push("El numero de cedula profesional es obligatorio para asesores.");
+      errors.push("El número de cédula profesional es obligatorio para asesores.");
     }
 
     if (!isRequired(formData.specialty)) {

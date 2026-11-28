@@ -49,12 +49,12 @@ export class PlaceholderPage extends Component {
     const query = this.options.query || {};
 
     return {
-      title: query.title || "Pagina en Construccion",
+      title: query.title || "Página en Construcción",
       description:
         query.description ||
-        "Estamos trabajando en esta seccion. Vuelve pronto.",
+        "Estamos trabajando en esta sección. Vuelve pronto.",
       icon: query.icon || "🚧",
-      backText: query.backText || "Volver Atras",
+      backText: query.backText || "Volver Atrás",
       ctaText: query.ctaText || "",
       ctaUrl: query.ctaUrl || "",
     };

@@ -33,11 +33,11 @@ export class RecomendacionesPage extends PageController {
       fields: [
         { type: "select", name: "priority", label: "Prioridad", options: [...ALL, ...RECOMMENDATION_PRIORITIES] },
         { type: "select", name: "type", label: "Tipo", options: [{ value: "", label: "Todos" }, ...RECOMMENDATION_TYPES] },
-        { type: "select", name: "read", label: "Estado", options: [...ALL, { value: "no", label: "Sin leer" }, { value: "si", label: "Leidas" }] },
-        { type: "select", name: "sort", label: "Ordenar", options: [{ value: "fecha", label: "Mas reciente" }, { value: "prioridad", label: "Por prioridad" }] },
+        { type: "select", name: "read", label: "Estado", options: [...ALL, { value: "no", label: "Sin leer" }, { value: "si", label: "Leídas" }] },
+        { type: "select", name: "sort", label: "Ordenar", options: [{ value: "fecha", label: "Más reciente" }, { value: "prioridad", label: "Por prioridad" }] },
       ],
     });
-    this.detailModal = this.mountChild(Modal, "#recommendationDetailModal", { title: "Detalle de la recomendacion", size: "lg" });
+    this.detailModal = this.mountChild(Modal, "#recommendationDetailModal", { title: "Detalle de la recomendación", size: "lg" });
 
     this._loadData(async () => {
       const recommendations = await recommendationsService.listMine();
@@ -80,7 +80,7 @@ export class RecomendacionesPage extends PageController {
             recommendationCard({
               recommendation: item,
               actions: [
-                ...(item.read ? [] : [{ action: "read", label: "Marcar como leida", variant: "primary" }]),
+                ...(item.read ? [] : [{ action: "read", label: "Marcar como leída", variant: "primary" }]),
                 { action: "detail", label: "Ver detalle" },
               ],
             })
@@ -90,7 +90,7 @@ export class RecomendacionesPage extends PageController {
 
     renderGroup("#recommendationsHigh", unread.filter((item) => item.priority === "alta"), "No hay recomendaciones de prioridad alta sin leer.");
     renderGroup("#recommendationsOther", unread.filter((item) => item.priority !== "alta"), "No hay otras recomendaciones sin leer.");
-    renderGroup("#recommendationsRead", visible.filter((item) => item.read), "Todavia no leiste recomendaciones de este filtro.");
+    renderGroup("#recommendationsRead", visible.filter((item) => item.read), "Todavía no leíste recomendaciones de este filtro.");
   }
 
   async _handleAction(event) {
@@ -120,7 +120,7 @@ export class RecomendacionesPage extends PageController {
     if (trigger.dataset.action === "read") {
       const updated = await this._runAction(() => recommendationsService.markAsRead(recommendation.id), {
         button: trigger,
-        successMessage: "Recomendacion marcada como leida.",
+        successMessage: "Recomendación marcada como leída.",
       });
 
       if (updated && this._isAlive()) {

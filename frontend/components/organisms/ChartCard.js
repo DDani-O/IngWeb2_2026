@@ -34,7 +34,7 @@ export class ChartCard extends Component {
     datasets: [],
     valueFormat: "number",
     height: "md",
-    emptyMessage: "Todavia no hay datos para graficar.",
+    emptyMessage: "Todavía no hay datos para graficar.",
   };
 
   render() {
@@ -52,7 +52,7 @@ export class ChartCard extends Component {
               </div>
               <p class="visually-hidden">${this._summary()}</p>
             `
-          : emptyState({ icon: "fa-chart-simple", title: window.Chart ? emptyMessage : "No se pudo cargar la libreria de graficos." })}
+          : emptyState({ icon: "fa-chart-simple", title: window.Chart ? emptyMessage : "No se pudo cargar la librería de gráficos." })}
         ${caption ? html`<p class="chart-card__caption">${caption}</p>` : ""}
         ${link ? html`<a class="chart-card__link" href="${link.href}" ${link.newTab ? html`target="_blank" rel="noopener"` : ""}>${link.label}</a>` : ""}
       </article>

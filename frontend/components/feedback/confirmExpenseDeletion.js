@@ -10,7 +10,7 @@ import { formatCurrency } from "../../utils/formatters.js";
 export function confirmExpenseDeletion(expense) {
   return confirmDialog({
     title: "Eliminar gasto",
-    message: `Se eliminara el gasto de ${expense.merchant} por ${formatCurrency(expense.amount)}.`,
+    message: `Se eliminará el gasto de ${expense.merchant} por ${formatCurrency(expense.amount)}.`,
     confirmLabel: "Eliminar",
   });
 }

@@ -27,7 +27,7 @@ describe("Recomendaciones y clientes (e2e)", () => {
   const nueva = (clienteId: string) => ({
     cliente_id: clienteId,
     titulo: "Reducir streaming",
-    mensaje: "Tenes tres suscripciones parecidas.",
+    mensaje: "Tenés tres suscripciones parecidas.",
     tipo: "sugerencia",
     prioridad: "alta",
   });

@@ -134,7 +134,7 @@ describe("Tickets (e2e)", () => {
       ).expect(422);
       expect(res.body).toMatchObject({
         codigo: "VALIDACION",
-        mensaje: "El archivo supera el tamano maximo de 5 MB.",
+        mensaje: "El archivo supera el tamaño máximo de 5 MB.",
         detalles: { campos: ["archivo"] },
       });
     });
@@ -205,7 +205,7 @@ describe("Tickets (e2e)", () => {
         () => new Error("JSON no parseable: {"),
       ],
     ])(
-      "si %s, guarda el ticket en error y responde analisis: null",
+      "si %s, guarda el ticket en error y responde análisis: null",
       async (_caso, error) => {
         ocr.analyzeTicket.mockRejectedValueOnce(error());
 
@@ -221,7 +221,7 @@ describe("Tickets (e2e)", () => {
       },
     );
 
-    it("sin OCR configurado responde analisis: null sin llamar a la IA", async () => {
+    it("sin OCR configurado responde análisis: null sin llamar a la IA", async () => {
       ocr.isAvailable.mockReturnValue(false);
       const res = await subir(cliente).expect(201);
       expect(res.body.analisis).toBeNull();

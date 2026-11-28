@@ -188,7 +188,7 @@ describe("OcrService", () => {
     );
   });
 
-  it("propaga el timeout del cliente (el servicio de tickets responde analisis: null)", async () => {
+  it("propaga el timeout del cliente (el servicio de tickets responde análisis: null)", async () => {
     const create = jest.fn().mockRejectedValue(new APIConnectionTimeoutError());
     await expect(
       withFakeClient(create).analyzeTicket(Buffer.from("x"), "image/png"),

@@ -63,7 +63,7 @@ export class PerfilesPage extends PageController {
             <ul class="profile-card__list">
               ${content.characteristics.map((item) => html`<li>${item}</li>`)}
             </ul>
-            ${isAssigned ? badge({ text: byAdvisor ? "Tu perfil actual, asignado por tu asesor" : "Tu perfil actual, asignado automaticamente", tone: "success", icon: "fa-circle-check" }) : ""}
+            ${isAssigned ? badge({ text: byAdvisor ? "Tu perfil actual, asignado por tu asesor" : "Tu perfil actual, asignado automáticamente", tone: "success", icon: "fa-circle-check" }) : ""}
             ${isAssigned && byAdvisor && current.reason ? html`<p class="profile-card__description">Motivo: ${current.reason}</p>` : ""}
           </article>
         `;
@@ -73,7 +73,7 @@ export class PerfilesPage extends PageController {
 
   _renderComparison(profiles) {
     this.comparison.update({
-      columns: [{ key: "label", label: "Metrica" }, ...profiles.map(({ content }) => ({ key: content.id, label: content.name }))],
+      columns: [{ key: "label", label: "Métrica" }, ...profiles.map(({ content }) => ({ key: content.id, label: content.name }))],
       rows: COMPARISON_ROWS.map(([label, key]) => ({
         key,
         label,

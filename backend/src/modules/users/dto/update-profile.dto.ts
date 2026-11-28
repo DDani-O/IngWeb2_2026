@@ -22,24 +22,24 @@ export class UpdateProfileDto {
 
   @IsOptional()
   @Trim()
-  @IsString({ message: "La biografia debe ser texto." })
+  @IsString({ message: "La biografía debe ser texto." })
   @MaxLength(500, {
-    message: "La biografia no puede superar los 500 caracteres.",
+    message: "La biografía no puede superar los 500 caracteres.",
   })
   biografia?: string;
 
   @IsOptional()
   @Trim()
-  @IsString({ message: "La ocupacion debe ser texto." })
+  @IsString({ message: "La ocupación debe ser texto." })
   @MaxLength(120, {
-    message: "La ocupacion no puede superar los 120 caracteres.",
+    message: "La ocupación no puede superar los 120 caracteres.",
   })
   ocupacion?: string;
 
   @IsOptional() // null limpia el valor
   @IsNumber(
     { maxDecimalPlaces: 2 },
-    { message: "El ingreso estimado debe ser un numero." },
+    { message: "El ingreso estimado debe ser un número." },
   )
   @Min(0, { message: "El ingreso estimado no puede ser negativo." })
   ingreso_estimado?: number | null;
@@ -54,9 +54,9 @@ export class UpdateProfileDto {
 
   @IsOptional()
   @Trim()
-  @IsString({ message: "La matricula debe ser texto." })
+  @IsString({ message: "La matrícula debe ser texto." })
   @MaxLength(60, {
-    message: "La matricula no puede superar los 60 caracteres.",
+    message: "La matrícula no puede superar los 60 caracteres.",
   })
   matricula?: string;
 
@@ -70,9 +70,9 @@ export class UpdateProfileDto {
 
   @IsOptional()
   @Trim()
-  @IsString({ message: "La descripcion debe ser texto." })
+  @IsString({ message: "La descripción debe ser texto." })
   @MaxLength(500, {
-    message: "La descripcion no puede superar los 500 caracteres.",
+    message: "La descripción no puede superar los 500 caracteres.",
   })
   descripcion?: string;
 }

@@ -221,10 +221,10 @@ export class ExpensesService {
       .maybeSingle();
     if (error) {
       this.logger.error(`categorias_de_gasto: ${error.message}`);
-      throw internalError("No se pudo validar la categoria.");
+      throw internalError("No se pudo validar la categoría.");
     }
     if (!data) {
-      throw validationError("La categoria no existe.", ["categoria_id"]);
+      throw validationError("La categoría no existe.", ["categoria_id"]);
     }
   }
 

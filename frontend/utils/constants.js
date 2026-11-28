@@ -113,7 +113,7 @@ export const UI_TIMING = {
 export const RECOMMENDATION_TYPES = [
   { value: "sugerencia", label: "Sugerencia" },
   { value: "alerta", label: "Alerta" },
-  { value: "observacion", label: "Observacion" },
+  { value: "observacion", label: "Observación" },
 ];
 
 export const RECOMMENDATION_PRIORITIES = [
@@ -165,13 +165,13 @@ export const LANDING_CONTENT = {
       icon: "fa-eye",
       title: "Alguien vigila por ti",
       description:
-        "Tu asesor revisa tu actividad para detectar gastos hormiga, fugas y patrones extranos.",
+        "Tu asesor revisa tu actividad para detectar gastos hormiga, fugas y patrones extraños.",
     },
     {
       icon: "fa-comments-dollar",
-      title: "Interactua y mejora",
+      title: "Interactúa y mejora",
       description:
-        "Analiza tus graficos de manera simple y lee los consejos de tu asesor para decidir mejor.",
+        "Analiza tus gráficos de manera simple y lee los consejos de tu asesor para decidir mejor.",
     },
   ],
   advantages: [
@@ -182,17 +182,17 @@ export const LANDING_CONTENT = {
     },
     {
       title: "Asesor real",
-      text: "Feedback humano y profesional justo cuando mas lo necesitas.",
+      text: "Feedback humano y profesional justo cuando más lo necesitas.",
       icon: "fa-user-tie",
     },
     {
       title: "Alertas inteligentes",
-      text: "Recibe avisos automaticos si tus gastos se salen de presupuesto.",
+      text: "Recibe avisos automáticos si tus gastos se salen de presupuesto.",
       icon: "fa-bell",
     },
     {
       title: "Seguridad bancaria",
-      text: "Tus datos financieros viajan encriptados y protegidos al maximo nivel.",
+      text: "Tus datos financieros viajan encriptados y protegidos al máximo nivel.",
       icon: "fa-shield-halved",
     },
   ],
@@ -201,31 +201,31 @@ export const LANDING_CONTENT = {
       name: "Lucas",
       role: "Freelancer",
       rating: 5,
-      text: "Ya no siento que mi cajero hable solo. Con FinTrack veo justo lo que debo pagar y cuanto puedo ahorrar.",
+      text: "Ya no siento que mi cajero hable solo. Con FinTrack veo justo lo que debo pagar y cuánto puedo ahorrar.",
     },
     {
       name: "Camila",
-      role: "Disenadora UX",
+      role: "Diseñadora UX",
       rating: 5,
-      text: "En dos semanas deje de improvisar. Ahora entiendo en que se me va la plata y que puedo ajustar sin sufrir.",
+      text: "En dos semanas dejé de improvisar. Ahora entiendo en qué se me va la plata y qué puedo ajustar sin sufrir.",
     },
     {
-      name: "Nicolas",
+      name: "Nicolás",
       role: "Emprendedor",
       rating: 4,
-      text: "Lo mejor fue tener una vista clara por categorias. Con eso pude recortar gastos invisibles y ordenar mis metas.",
+      text: "Lo mejor fue tener una vista clara por categorías. Con eso pude recortar gastos invisibles y ordenar mis metas.",
     },
   ],
   plans: [
     {
-      name: "Plan Basico",
+      name: "Plan Básico",
       price: "$0",
       subtitle: "Perfecto para empezar a organizarte.",
       highlighted: false,
       features: [
         "Carga de tickets con IA (limitado)",
         "Registro manual ilimitado",
-        "Graficos de gastos basicos",
+        "Gráficos de gastos básicos",
         "Asesor virtual incluido",
       ],
       cta: "Comenzar Gratis",
@@ -238,7 +238,7 @@ export const LANDING_CONTENT = {
       features: [
         "Asesor financiero asignado",
         "Recomendaciones mensuales",
-        "Deteccion de gastos hormiga",
+        "Detección de gastos hormiga",
         "Carga con IA ilimitada",
       ],
       cta: "Elegir Pro",
@@ -246,13 +246,13 @@ export const LANDING_CONTENT = {
     {
       name: "Plan Premium",
       price: "$12.99",
-      subtitle: "Comunicacion directa y prioritaria.",
+      subtitle: "Comunicación directa y prioritaria.",
       highlighted: false,
       features: [
         "Todo lo del Plan Pro",
         "Recomendaciones personalizadas de tu asesor",
-        "Alertas de desvio en tiempo real",
-        "Analisis de inversiones y ahorros",
+        "Alertas de desvío en tiempo real",
+        "Análisis de inversiones y ahorros",
       ],
       cta: "Elegir Premium",
     },

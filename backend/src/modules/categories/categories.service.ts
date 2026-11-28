@@ -38,7 +38,7 @@ export class CategoriesService {
 
     if (error) {
       this.logger.error(`categorias_de_gasto: ${error.message}`);
-      throw internalError("No se pudieron obtener las categorias.");
+      throw internalError("No se pudieron obtener las categorías.");
     }
     return data ?? [];
   }
