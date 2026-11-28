@@ -114,7 +114,7 @@ export class AsesorClienteDetallePage extends PageController {
         ${chosenByAdvisor ? html`<p class="text-muted">El sistema sugiere: ${suggested?.name || "sin sugerencia todavía"}.</p>` : ""}
         ${formGrid(html`
           ${formField({ id: "clientProfile-profile", name: "profileId", label: "Asignar perfil", type: "select", options, value: current?.id || "", placeholderOption: "Elegir perfil", required: true, width: "half" })}
-          ${formField({ id: "clientProfile-reason", name: "reason", label: "Motivo (opcional)", width: "half", inputAttrs: { maxlength: PROFILE_REASON_MAX, placeholder: "Por que elegís este perfil" } })}
+          ${formField({ id: "clientProfile-reason", name: "reason", label: "Motivo (opcional)", width: "half", inputAttrs: { maxlength: PROFILE_REASON_MAX, placeholder: "Por qué elegís este perfil" } })}
         `)}
       `,
       footer: html`
