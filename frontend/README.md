@@ -32,7 +32,7 @@ python3 -m http.server 5500    # desde frontend/ → http://localhost:5500 (no a
   - con otro rol, manda al dashboard propio.
   - Es solo experiencia de usuario: la seguridad la impone el backend con el token.
 - **404:** una ruta inexistente muestra "Ruta no encontrada" en el lugar.
-- **Pestañas:** desde el dashboard, los links a secciones de detalle (patrones, historial, recomendaciones, perfiles) abren en pestaña nueva. `TabRegistry` recuerda qué ruta tiene cada pestaña: al "volver al dashboard" desde una secundaria, si el dashboard ya está abierto en otra, esa pestaña se cierra en vez de duplicarlo.
+- **Pestañas:** solo desde el dashboard del cliente, todo link a una sección de consulta (patrones, historial, recomendaciones, perfiles) abre en pestaña nueva. Las acciones (Cargar Gasto), el menú lateral, los links fuera del dashboard y todo el lado del asesor quedan en la misma. `TabRegistry` recuerda qué ruta tiene cada pestaña: al "volver al dashboard" desde una secundaria, si el dashboard ya está abierto en otra, esa pestaña se cierra en vez de duplicarlo.
 
 **Agregar una página:**
 1. Crear `pages/<rol>/NombrePage.js`, que extiende `PageController` y declara `static template = "./pages/<rol>/nombre.html"`.

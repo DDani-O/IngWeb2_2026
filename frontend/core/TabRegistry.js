@@ -4,9 +4,10 @@ import { STORAGE_KEYS, UI_TIMING } from "../utils/constants.js";
 /**
  * TabRegistry - Registro de pestañas abiertas de la app (frontend/README.md §2).
  *
- * Criterio de uso: desde el dashboard, los links a secciones de detalle o análisis
- * (patrones, historial, recomendaciones, perfiles) abren en pestaña nueva
- * (target="_blank"); la navegación principal (sidebar, botones de acción) queda en la misma.
+ * Criterio de uso: solo desde el dashboard del cliente, todo link a una sección de consulta
+ * (patrones, historial, recomendaciones, perfiles) abre en pestaña nueva (target="_blank").
+ * Todo lo demás queda en la misma pestaña: las acciones (Cargar Gasto), el menú lateral, los
+ * links entre secciones fuera del dashboard y todo el lado del asesor.
  * Cuando el usuario quiere "volver al dashboard" desde una pestaña secundaria y el
  * dashboard ya está abierto en otra, esta pestaña se cierra en lugar de duplicarlo.
  *
