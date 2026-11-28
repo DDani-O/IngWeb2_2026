@@ -144,7 +144,7 @@ export const EXPENSE_ORIGINS = {
 
 export const LANDING_CONTENT = {
   nav: [
-    { id: "como-funciona", label: "Como Funciona" },
+    { id: "como-funciona", label: "Cómo Funciona" },
     { id: "ventajas", label: "Ventajas" },
     { id: "planes", label: "Planes" },
   ],

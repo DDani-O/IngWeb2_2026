@@ -1,0 +1,73 @@
+/* Organismo TestimonialCarousel (mobile-first). Ver TestimonialCarousel.js */
+.testimonial-carousel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  /* Ancho máximo de lectura de la cita. */
+  max-width: 520px;
+}
+
+.testimonial-carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.testimonial-carousel__nav {
+  /* Control circular de tamaño fijo. */
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-round);
+  background: color-mix(in srgb, var(--color-primary) 6%, transparent);
+  color: var(--text-100);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: 160ms ease;
+}
+
+.testimonial-carousel__nav:hover {
+  background: color-mix(in srgb, var(--color-primary) 16%, transparent);
+}
+
+.testimonial-carousel__nav:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.testimonial-carousel__counter {
+  color: var(--text-300);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.testimonial-carousel__dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.testimonial-carousel__dot {
+  /* Indicador de posición: punto de 8 px que se estira a 22 px cuando está activo. */
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--border-strong);
+  transition: 180ms ease;
+}
+
+.testimonial-carousel__dot.is-active {
+  width: 22px;
+  background: var(--color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-carousel__nav,
+  .testimonial-carousel__dot {
+    transition: none;
+  }
+}

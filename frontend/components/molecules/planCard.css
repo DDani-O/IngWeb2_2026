@@ -1,0 +1,108 @@
+/* Molécula PlanCard (mobile-first). Ver planCard.js */
+.plan-card {
+  position: relative;
+  padding: var(--space-5);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface-panel);
+  box-shadow: var(--shadow-soft);
+  transition: 200ms ease;
+}
+
+.plan-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-accent);
+}
+
+.plan-card--highlight {
+  border-color: var(--color-primary);
+  background: var(--surface-hero);
+  box-shadow: var(--shadow-accent);
+}
+
+.plan-card__badge {
+  position: absolute;
+  /* Mitad de la etiqueta por encima del borde superior. */
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--action-primary-bg);
+  color: var(--action-primary-text);
+  font-size: var(--font-size-xs);
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.plan-card__name {
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-lg);
+  font-weight: 760;
+  line-height: 1.2;
+}
+
+.plan-card__price {
+  margin: var(--space-2) 0 var(--space-3);
+  font-size: var(--font-size-3xl);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.plan-card__period {
+  margin-left: var(--space-1);
+  color: var(--text-300);
+  font-size: var(--font-size-md);
+}
+
+.plan-card__subtitle {
+  color: var(--text-200);
+  font-size: var(--font-size-base);
+}
+
+.plan-card__features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  color: var(--text-200);
+  font-size: var(--font-size-base);
+}
+
+.plan-card__features li {
+  position: relative;
+  padding-left: var(--space-5);
+}
+
+/* Tilde de Font Awesome (fa-check) como viñeta. */
+.plan-card__features li::before {
+  content: "\f00c";
+  position: absolute;
+  top: 1px;
+  left: 0;
+  color: var(--color-primary);
+  font-family: "Font Awesome 6 Free";
+  font-size: var(--font-size-sm);
+  font-weight: 900;
+}
+
+.plan-card__cta {
+  margin-top: var(--space-4);
+}
+
+@media (min-width: 576px) {
+  .plan-card__name {
+    font-size: var(--font-size-xl);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-card,
+  .plan-card:hover {
+    transition: none;
+    transform: none;
+  }
+}

@@ -1,0 +1,33 @@
+/* Molécula LogoItem (mobile-first). Ver logoItem.js */
+.logo-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-1);
+  color: var(--text-200);
+  font-size: var(--font-size-base);
+  font-weight: 650;
+  text-align: center;
+  opacity: 0.86;
+  transition: 180ms ease;
+}
+
+.logo-item i {
+  color: var(--text-primary);
+  font-size: var(--font-size-xl);
+}
+
+.logo-item:hover {
+  opacity: 1;
+  color: var(--text-100);
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-item,
+  .logo-item:hover {
+    transition: none;
+    transform: none;
+  }
+}

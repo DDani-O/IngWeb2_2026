@@ -1,8 +1,12 @@
 /** Landing pública: secciones informativas y modales de login y registro. */
 import { Component } from "../../core/Component.js";
+import { featureCard } from "../../components/molecules/featureCard.js";
+import { logoItem } from "../../components/molecules/logoItem.js";
+import { planCard } from "../../components/molecules/planCard.js";
 import { AuthModals } from "../../components/organisms/AuthModals.js";
+import { TestimonialCarousel } from "../../components/organisms/TestimonialCarousel.js";
 import { LANDING_CONTENT, UI_LAYOUT, UI_TIMING } from "../../utils/constants.js";
-import { isSafeRelativeUrl, parseQueryString, renderStars } from "../../utils/helpers.js";
+import { isSafeRelativeUrl, parseQueryString } from "../../utils/helpers.js";
 import { html } from "../../utils/html.js";
 
 /** Página `#/`. `?modal=login|register` abre el modal correspondiente al entrar. */
@@ -11,8 +15,6 @@ export class LandingPage extends Component {
 
   constructor(element, options = {}) {
     super(element, options);
-    this.activeTestimonialIndex = 0;
-    this.testimonialAutoplayId = null;
     this.authModals = null;
   }
 
@@ -21,7 +23,6 @@ export class LandingPage extends Component {
     this._renderLandingBrands();
     this._renderLandingFeatures();
     this._renderLandingAdvantages();
-    this._renderLandingTestimonials();
     this._renderLandingPlans();
 
     const yearElement = this.element.querySelector("#landingYear");
@@ -36,19 +37,13 @@ export class LandingPage extends Component {
       showToast: this.options.showToast,
     });
     this.listen(this.element, "auth-success", (event) => this._navigateByRole(event.detail.user.role));
+    this.mountChild(TestimonialCarousel, "#landingTestimonialsGrid", {
+      testimonials: LANDING_CONTENT.testimonials,
+      intervalMs: UI_TIMING.TESTIMONIAL_AUTOPLAY_MS,
+    });
     this._wireLandingInteractions();
-    this._startTestimonialsAutoplay();
     this._playDemoVideo();
     this._openModalFromQuery(this.options.query);
-
-    this.listen(document, "visibilitychange", () => {
-      if (document.hidden) {
-        this._stopTestimonialsAutoplay();
-        return;
-      }
-
-      this._startTestimonialsAutoplay();
-    });
   }
 
   /**
@@ -70,9 +65,8 @@ export class LandingPage extends Component {
     this.authModals?.open(mode);
   }
 
-  /** Corta el carrusel; los modales los cierra `AuthModals` al destruirse con la página. */
+  /** Los modales y el carrusel se liberan solos: son hijos montados con `mountChild`. */
   destroy() {
-    this._stopTestimonialsAutoplay();
     this.authModals = null;
     super.destroy();
   }
@@ -112,18 +106,10 @@ export class LandingPage extends Component {
       });
     });
 
-    this.listen(this.element, "click", (event) => {
-      if (!(event.target instanceof Element)) {
-        return;
+    this.listen(this.element.querySelector("#landingPlansGrid"), "click", (event) => {
+      if (event.target.closest('[data-action="register"]')) {
+        this.openAuthModal("register");
       }
-
-      const navButton = event.target.closest("[data-testimonial-nav]");
-      if (!navButton) {
-        return;
-      }
-
-      const direction = navButton.dataset.testimonialNav === "prev" ? -1 : 1;
-      this._cycleTestimonials(direction);
     });
   }
 
@@ -159,196 +145,36 @@ export class LandingPage extends Component {
     });
   }
 
+  /** Links a las secciones de la landing (estilo propio de la navbar pública, en landing.css). */
   _renderLandingNavLinks() {
-    const navContainer = this.element.querySelector("#landingNavLinks");
-    if (!navContainer) {
-      return;
-    }
-
-    navContainer.innerHTML = LANDING_CONTENT.nav
-      .map((item) => {
-        return html`<button class="landing-nav-link" data-scroll-target="${item.id}" type="button">${item.label}</button>`;
-      })
-      .join("");
+    this._renderList("#landingNavLinks", LANDING_CONTENT.nav, (item) =>
+      html`<button class="landing-nav-link" data-scroll-target="${item.id}" type="button">${item.label}</button>`
+    );
   }
 
   _renderLandingBrands() {
-    const container = this.element.querySelector("#landingBrandsTrack");
-    if (!container) {
-      return;
-    }
-
-    container.innerHTML = LANDING_CONTENT.brands
-      .map((brand) => {
-        const iconClass = brand.icon || "fa-circle";
-        return html`
-          <article class="landing-logo-item" aria-label="${brand.name}">
-            <i class="fa-brands ${iconClass}" aria-hidden="true"></i>
-            <span>${brand.name}</span>
-          </article>
-        `;
-      })
-      .join("");
+    this._renderList("#landingBrandsTrack", LANDING_CONTENT.brands, logoItem);
   }
 
   _renderLandingFeatures() {
-    const container = this.element.querySelector("#landingFeaturesGrid");
-    if (!container) {
-      return;
-    }
-
-    container.innerHTML = LANDING_CONTENT.features
-      .map((feature, index) => {
-        return html`
-          <article class="landing-card landing-card--feature">
-            <span class="landing-card__icon">
-              <i class="fa-solid ${feature.icon}"></i>
-              <span class="landing-step-index">${index + 1}</span>
-            </span>
-            <h3 class="landing-card__title">${feature.title}</h3>
-            <p class="landing-card__text">${feature.description}</p>
-          </article>
-        `;
-      })
-      .join("");
+    this._renderList("#landingFeaturesGrid", LANDING_CONTENT.features, (feature, index) =>
+      featureCard({ icon: feature.icon, title: feature.title, text: feature.description, step: index + 1 })
+    );
   }
 
   _renderLandingAdvantages() {
-    const container = this.element.querySelector("#landingAdvantagesGrid");
-    if (!container) {
-      return;
-    }
-
-    container.innerHTML = LANDING_CONTENT.advantages
-      .map((item) => {
-        return html`
-          <article class="landing-adv">
-            <h3 class="landing-card__title"><i class="fa-solid ${item.icon} accent"></i> ${item.title}</h3>
-            <p class="landing-card__text">${item.text}</p>
-          </article>
-        `;
-      })
-      .join("");
-  }
-
-  _renderLandingTestimonials() {
-    const container = this.element.querySelector("#landingTestimonialsGrid");
-    if (!container) {
-      return;
-    }
-
-    const testimonials = LANDING_CONTENT.testimonials || [];
-    if (!testimonials.length) {
-      container.innerHTML = "";
-      return;
-    }
-
-    const total = testimonials.length;
-    this.activeTestimonialIndex =
-      ((this.activeTestimonialIndex % total) + total) % total;
-    const featured = testimonials[this.activeTestimonialIndex];
-
-    container.innerHTML = html`
-      <article class="landing-testimonial-carousel" aria-live="polite">
-        <div class="landing-testimonial-carousel__controls">
-          <button
-            class="landing-testimonial-nav"
-            type="button"
-            data-testimonial-nav="prev"
-            aria-label="Ver testimonio anterior"
-          >
-            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
-          </button>
-          <span class="landing-testimonial-counter">${this.activeTestimonialIndex + 1} / ${total}</span>
-          <button
-            class="landing-testimonial-nav"
-            type="button"
-            data-testimonial-nav="next"
-            aria-label="Ver siguiente testimonio"
-          >
-            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-          </button>
-        </div>
-        <article class="landing-testimonial landing-testimonial--quote">
-          <div class="landing-testimonial__stars">${renderStars(featured.rating)}</div>
-          <p class="landing-testimonial__quote">"${featured.text}"</p>
-          <p class="mt-2"><strong>${featured.name}</strong></p>
-          <p class="landing-testimonial__role">${featured.role}</p>
-        </article>
-        <div class="landing-testimonial-dots" aria-hidden="true">
-          ${testimonials
-            .map((_, index) => {
-              const activeClass =
-                index === this.activeTestimonialIndex ? "is-active" : "";
-              return html`<span class="landing-testimonial-dot ${activeClass}"></span>`;
-            })}
-        </div>
-      </article>
-    `;
-  }
-
-  _cycleTestimonials(direction) {
-    const total = LANDING_CONTENT.testimonials?.length || 0;
-    if (total <= 1) {
-      return;
-    }
-
-    this.activeTestimonialIndex =
-      (this.activeTestimonialIndex + direction + total) % total;
-    this._renderLandingTestimonials();
-    this._startTestimonialsAutoplay();
-  }
-
-  _startTestimonialsAutoplay() {
-    this._stopTestimonialsAutoplay();
-
-    const total = LANDING_CONTENT.testimonials?.length || 0;
-    if (total <= 1) {
-      return;
-    }
-
-    this.testimonialAutoplayId = window.setInterval(() => {
-      const nextIndex = (this.activeTestimonialIndex + 1) % total;
-      this.activeTestimonialIndex = nextIndex;
-      this._renderLandingTestimonials();
-    }, UI_TIMING.TESTIMONIAL_AUTOPLAY_MS);
-  }
-
-  _stopTestimonialsAutoplay() {
-    if (this.testimonialAutoplayId === null) {
-      return;
-    }
-
-    window.clearInterval(this.testimonialAutoplayId);
-    this.testimonialAutoplayId = null;
+    this._renderList("#landingAdvantagesGrid", LANDING_CONTENT.advantages, (item) => featureCard({ ...item, layout: "inline" }));
   }
 
   _renderLandingPlans() {
-    const container = this.element.querySelector("#landingPlansGrid");
-    if (!container) {
-      return;
-    }
-
-    container.innerHTML = LANDING_CONTENT.plans
-      .map((plan) => {
-        return html`
-          <article class="landing-plan ${plan.highlighted ? "landing-plan--highlight" : ""}">
-            ${
-              plan.highlighted
-                ? html`<span class="landing-plan__badge">MÁS POPULAR</span>`
-                : ""
-            }
-            <h3 class="landing-card__title">${plan.name}</h3>
-            <p class="landing-plan__price">${plan.price}<span>/mes</span></p>
-            <p class="landing-card__text">${plan.subtitle}</p>
-            <ul>${plan.features.map((feature) => html`<li>${feature}</li>`)}</ul>
-            <button class="action-btn action-btn--${
-              plan.highlighted ? "primary" : "ghost"
-            } mt-3 w-100 justify-content-center" type="button" data-auth-open="register">${plan.cta || "Empezar"}</button>
-          </article>
-        `;
-      })
-      .join("");
+    this._renderList("#landingPlansGrid", LANDING_CONTENT.plans, (plan) => planCard({ ...plan, action: "register" }));
   }
 
+  /** Dibuja una lista de contenido fijo con la molécula que corresponde. */
+  _renderList(selector, items, renderItem) {
+    const container = this.element.querySelector(selector);
+    if (container) {
+      container.innerHTML = html`${items.map(renderItem)}`;
+    }
+  }
 }

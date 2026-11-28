@@ -83,13 +83,15 @@ Rigen dos reglas de comunicación: **los datos bajan por props y los avisos sube
 | Nivel | Componente | Props → eventos |
 |---|---|---|
 | Átomo | `button` | `label, variant (primary·ghost·danger), size, icon, type, href, newTab, action, id, block, disabled` |
-| Átomo | `badge` · `avatar` · `trend` · `icon` | `text, tone, icon` · `name, size` · `value, label, goodWhen` · `name, label` |
+| Átomo | `badge` · `avatar` · `trend` · `icon` | `text, tone, icon` · `name, size` · `value, label, goodWhen` · `name, label, family (solid·brands)` |
 | Molécula | `statCard` | `label, value, format (currency·number·percent·text), emoji, subtitle, trend` |
 | Molécula | `alertItem` · `keyValueList` · `mediaItem` | `title, description, tone, emoji` · `items, variant` · `title, subtitle, leading, trailing, variant` |
 | Molécula | `formField` / `formGrid` | `id, name, label, type, value, options, required, readonly, hint, width, inputAttrs` |
 | Molécula | `infoCard` · `dateCard` · `profileSummary` | `title, icon, subtitle, body, footer, highlight` · `date` · `fullName, email, items, footer` |
 | Molécula | `clientCard` · `recommendationCard` | `client, actions` · `recommendation, actions` |
 | Molécula | `emptyState` · `loadingState` · `errorState` | estados de `PageController` (`errorState` trae el botón `data-action="retry"`) |
+| Molécula | `featureCard` · `planCard` | `icon, title, text, step, layout (stacked·inline)` · `name, price, period, subtitle, features, highlighted, badge, cta, action` (landing) |
+| Molécula | `testimonialCard` · `logoItem` | `text, name, role, rating` · `name, icon` (landing) |
 | Molécula | `spendingAnalysis` | indicadores, gráficos, ranking e inusuales del `analisis`, compartidos por los dashboards, Patrones y el detalle del cliente |
 | Organismo | `DataTable` | `columns, rows, rowKey, actions, empty, caption` → `row-action {action, id, row}`; tarjetas en mobile, tabla desde 768 px |
 | Organismo | `FilterBar` | `fields (search·select), values, idPrefix` → `filters-change {values}` |
@@ -100,6 +102,7 @@ Rigen dos reglas de comunicación: **los datos bajan por props y los avisos sube
 | Organismo | `RecommendationForm` · `RecommendationDialog` | `recipients, selectedId` → `recommendation-submit` · modal con el formulario |
 | Organismo | `ProfileForm` | `fields, values, idPrefix, extraActions` → `profile-submit`, `profile-reset` |
 | Organismo | `ExpenseForm` · `TicketUploader` | formulario de gasto · `accept, maxSizeMb` → `ticket-analyze {file}` (click, teclado y arrastrar) |
+| Organismo | `TestimonialCarousel` | `testimonials, intervalMs`; un testimonio por vez, flechas, puntos y avance automático (se frena con la pestaña oculta y con `prefers-reduced-motion`) |
 | Organismo | `AuthModals` | modales de login y registro de la landing → `auth-success {user}` |
 | Layout | `AppLayout` · `PublicLayout` | barra superior, menú lateral por rol y tarjeta del usuario · navbar pública |
 | Feedback | `createToaster()` · `confirmExpenseDeletion()` | `showToast(message, tone)` · confirmación de borrado de un gasto |

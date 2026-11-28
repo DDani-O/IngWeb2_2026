@@ -1,0 +1,35 @@
+/* Molécula TestimonialCard (mobile-first). Ver testimonialCard.js */
+.testimonial-card {
+  padding: var(--space-5);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+}
+
+.testimonial-card__stars {
+  margin-bottom: var(--space-2);
+  color: var(--color-warning);
+}
+
+.testimonial-card__quote {
+  color: var(--text-200);
+  font-size: var(--font-size-md);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.testimonial-card__name {
+  margin-top: var(--space-2);
+  font-weight: 700;
+}
+
+.testimonial-card__role {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+@media (min-width: 576px) {
+  .testimonial-card__quote {
+    font-size: var(--font-size-xl);
+  }
+}

@@ -60,13 +60,6 @@ export function buildHash(path, query = {}) {
 }
 
 /**
- * Limita un valor numerico a un rango minimo y maximo.
- */
-function clamp(value, min, max) {
-  return Math.min(Math.max(value, min), max);
-}
-
-/**
  * Devuelve una versión de `fn` que solo corre cuando pasan `delay` ms sin nuevas llamadas
  * (los buscadores de `FilterBar` no filtran en cada tecla).
  */
@@ -105,14 +98,6 @@ export function isSafeRelativeUrl(url = "") {
   }
 
   return url.startsWith("/");
-}
-
-/**
- * Renderiza estrellas HTML segun rating limitado entre 1 y 5.
- */
-export function renderStars(rating = 5) {
-  const stars = clamp(rating, 1, 5);
-  return html`${Array.from({ length: stars }).map(() => html`<i class="fa-solid fa-star"></i>`)}`;
 }
 
 /**

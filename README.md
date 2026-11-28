@@ -270,7 +270,7 @@ Valen para el back y el front; los propios del front están en [frontend/README.
 - Hacer privado el bucket `tickets` de Storage y servir las imágenes con URLs firmadas.
 - Correr los e2e contra un proyecto de Supabase de prueba (hoy usan el del `.env`) y que no dependan del orden.
 - Recomendaciones generadas por el sistema (el origen `sistema` existe en la base, pero nadie las crea).
-- Simplificar `Router._handleHashChange` y el carrusel de testimonios de la landing.
+- Simplificar `Router._handleHashChange`.
 - Revisar las vulnerabilidades de las `devDependencies` del backend (26; algunas piden `npm audit fix --force`, con cambios de versión mayor).
 - Activar en Supabase *Authentication → Leaked password protection*.
 - Pendientes internos del backend (columnas sin uso, cliente de Supabase): [backend/README.md §10](backend/README.md#10-pendientes-internos).

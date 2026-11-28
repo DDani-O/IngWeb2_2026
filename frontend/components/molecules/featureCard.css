@@ -1,0 +1,94 @@
+/* Molécula FeatureCard (mobile-first). Ver featureCard.js */
+.feature-card {
+  position: relative;
+  padding: var(--space-2) var(--space-3);
+  text-align: center;
+  transition: 180ms ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-2px);
+}
+
+.feature-card__icon {
+  position: relative;
+  /* Tamaño fijo del ícono destacado. */
+  width: 78px;
+  height: 78px;
+  margin: 0 auto var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-round);
+  background: color-mix(in srgb, var(--color-primary) 20%, transparent);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-xl);
+}
+
+.feature-card__step {
+  position: absolute;
+  /* Marca circular del paso, montada sobre el borde del ícono. */
+  top: -8px;
+  right: -8px;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-round);
+  background: var(--action-primary-bg);
+  color: var(--action-primary-text);
+  font-size: var(--font-size-sm);
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feature-card__title {
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-lg);
+  font-weight: 760;
+  line-height: 1.2;
+}
+
+.feature-card__text {
+  /* Ancho máximo de lectura. */
+  max-width: 350px;
+  margin: 0 auto;
+  color: var(--text-200);
+  font-size: var(--font-size-base);
+}
+
+/* Variante inline: ícono al lado del título, sin centrar (ventajas). */
+.feature-card--inline {
+  padding: 0;
+  text-align: left;
+}
+
+.feature-card--inline:hover {
+  transform: none;
+}
+
+.feature-card--inline .feature-card__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.feature-card--inline .feature-card__text {
+  max-width: none;
+  margin: 0;
+}
+
+@media (min-width: 576px) {
+  .feature-card__title {
+    font-size: var(--font-size-xl);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-card,
+  .feature-card:hover {
+    transition: none;
+    transform: none;
+  }
+}
