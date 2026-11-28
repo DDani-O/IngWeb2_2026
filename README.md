@@ -271,6 +271,7 @@ Valen para el back y el front; los propios del front están en [frontend/README.
 - Correr los e2e contra un proyecto de Supabase de prueba (hoy usan el del `.env`) y que no dependan del orden.
 - Recomendaciones generadas por el sistema (el origen `sistema` existe en la base, pero nadie las crea).
 - Simplificar `Router._handleHashChange`.
+- Contraste de los gráficos en el tema claro: `--chart-1` a `--chart-8` quedan entre 1,6:1 y 2,9:1 sobre el fondo claro (WCAG pide 3:1 para elementos gráficos). Hace falta definir variantes para el tema claro en `light.css`; `--chart-9` a `--chart-12` ya cumplen en los dos temas.
 - Revisar las vulnerabilidades de las `devDependencies` del backend (26; algunas piden `npm audit fix --force`, con cambios de versión mayor).
 - Activar en Supabase *Authentication → Leaked password protection*.
 - Pendientes internos del backend (columnas sin uso, cliente de Supabase): [backend/README.md §10](backend/README.md#10-pendientes-internos).

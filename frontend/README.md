@@ -95,7 +95,7 @@ Rigen dos reglas de comunicación: **los datos bajan por props y los avisos sube
 | Molécula | `spendingAnalysis` | indicadores, gráficos, ranking e inusuales del `analisis`, compartidos por los dashboards, Patrones y el detalle del cliente |
 | Organismo | `DataTable` | `columns, rows, rowKey, actions, empty, caption` → `row-action {action, id, row}`; tarjetas en mobile, tabla desde 768 px |
 | Organismo | `FilterBar` | `fields (search·select), values, idPrefix` → `filters-change {values}` |
-| Organismo | `ChartCard` | `title, icon, type (bar·line·doughnut·pie), labels, datasets, valueFormat, height, caption, link` |
+| Organismo | `ChartCard` | `title, icon, type (bar·line·doughnut·pie), labels, datasets, valueFormat, height (sm·md·lg·fill), showLegend, caption, link` |
 | Organismo | `Modal` + `confirmDialog()` | `title, size, body, footer` → `modal-close`; `confirmDialog()` devuelve `Promise<boolean>` |
 | Organismo | `ViewToggle` | `modes, value, label` → `view-change {value}` |
 | Organismo | `ClientList` | `clients, actions (href?), header, announceHeader, empty, caption, label` → `client-action {action, id, client}`; compone `clientCard`, `DataTable` y `ViewToggle` (dashboard y clientes del asesor) |
@@ -123,7 +123,7 @@ Si un estilo aparece en dos páginas, es un componente o un patrón de `layouts.
 - Espaciado: `--space-1…8` = 4, 8, 12, 16, 20, 24, 32 y 48 px.
 - Tipografía: `--font-size-xs` 12, `sm` 14, `base` 16, `md` 18, `lg` 20 px, y los fluidos `xl`, `2xl`, `3xl`, `display` (con `clamp`).
 - Radios: `--radius-sm · md · lg · xl · pill · round`.
-- Colores: siempre tokens (`--text-*`, `--surface-*`, `--border-*`, `--color-*`, `--action-*`, `--field-*`, `--chart-1…8`). Los tonos derivados con `color-mix(in srgb, var(--color-x) N%, transparent)`. Un color literal fuera de `global.css` o `light.css` rompe el tema claro.
+- Colores: siempre tokens (`--text-*`, `--surface-*`, `--border-*`, `--color-*`, `--action-*`, `--field-*`, `--chart-1…12`). Los tonos derivados con `color-mix(in srgb, var(--color-x) N%, transparent)`. Un color literal fuera de `global.css` o `light.css` rompe el tema claro.
 - Layout: `--nav-height`, `--container-max`, `--app-shell-top-offset`, `--page-inline-padding`, `--floating-bottom-gap` (incluye `env(safe-area-inset-bottom)`).
 - Se permiten valores fijos en bordes de 1–3 px, íconos y controles táctiles, anchos máximos de lectura y `calc()` a partir de tokens. Cualquier otra excepción lleva un comentario.
 

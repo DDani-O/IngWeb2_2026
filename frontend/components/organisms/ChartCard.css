@@ -50,6 +50,18 @@
 .chart-card__canvas--md { height: clamp(14rem, 36vh, 17rem); }
 .chart-card__canvas--lg { height: clamp(16rem, 42vh, 21rem); }
 
+/* "fill": ocupa el alto que deja la tarjeta (estirada por la grilla) con el mínimo de md. El
+   canvas va absoluto para que su propio tamaño no estire la tarjeta en cada redibujo. */
+.chart-card__canvas--fill {
+  flex: 1 1 0;
+  min-height: clamp(14rem, 36vh, 17rem);
+}
+
+.chart-card__canvas--fill canvas {
+  position: absolute;
+  inset: 0;
+}
+
 .chart-card__caption {
   color: var(--text-muted);
   font-size: var(--font-size-sm);

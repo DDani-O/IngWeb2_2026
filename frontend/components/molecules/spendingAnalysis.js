@@ -92,6 +92,9 @@ export function patternCharts(analysis) {
       icon: "fa-chart-pie",
       type: "doughnut",
       valueFormat: "percent",
+      // Va al lado de la lista de categorías, que es más alta y ya funciona como leyenda.
+      height: "fill",
+      showLegend: false,
       labels: analysis.byCategory.map((item) => item.category),
       datasets: [{ label: "Porcentaje", data: analysis.byCategory.map((item) => item.percentage) }],
     },

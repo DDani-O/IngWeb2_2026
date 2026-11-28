@@ -111,7 +111,9 @@
   --floating-edge-gap: clamp(0.75rem, 1.8vw, 1.5rem);
   --floating-bottom-gap: calc(clamp(0.75rem, 2.8vh, 1.5rem) + env(safe-area-inset-bottom, 0px));
 
-  /* Paleta categórica de gráficos (la lee getChartPalette en utils/helpers.js). */
+  /* Paleta categórica de gráficos (la lee getChartPalette en utils/helpers.js). Vale para los
+     dos temas: --chart-9 a --chart-12 tienen al menos 3:1 de contraste con el fondo claro y
+     con el oscuro, y se distinguen de los otros colores de la paleta. */
   --chart-1: #39dfbf;
   --chart-2: #31a8d4;
   --chart-3: #f6b437;
@@ -120,6 +122,10 @@
   --chart-6: #7dd87a;
   --chart-7: #f08bd0;
   --chart-8: #94a3b8;
+  --chart-9: #d9772b;
+  --chart-10: #5b7cfa;
+  --chart-11: #c45ce0;
+  --chart-12: #6f9f3a;
 
 }
 

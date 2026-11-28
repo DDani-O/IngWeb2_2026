@@ -1,4 +1,5 @@
 /** Utilidades generales: query strings, rutas y hashes, debounce, iniciales, estrellas y colores de los gráficos. */
+import { CHART_PALETTE_SIZE } from "./constants.js";
 import { html } from "./html.js";
 
 /**
@@ -126,10 +127,13 @@ function getCssVar(name, fallback = "") {
 
 /**
  * Paleta categórica de gráficos tomada de los tokens --chart-1 … --chart-N (global.css).
- * @param {number} size
+ * @param {number} [size] por defecto, la paleta completa (CHART_PALETTE_SIZE).
  */
-export function getChartPalette(size = 8) {
-  const fallback = ["#39dfbf", "#31a8d4", "#f6b437", "#a78bfa", "#ff5d66", "#7dd87a", "#f08bd0", "#94a3b8"];
+export function getChartPalette(size = CHART_PALETTE_SIZE) {
+  const fallback = [
+    "#39dfbf", "#31a8d4", "#f6b437", "#a78bfa", "#ff5d66", "#7dd87a",
+    "#f08bd0", "#94a3b8", "#d9772b", "#5b7cfa", "#c45ce0", "#6f9f3a",
+  ];
   return Array.from({ length: size }, (_, index) => getCssVar(`--chart-${index + 1}`, fallback[index % fallback.length]));
 }
 

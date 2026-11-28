@@ -124,8 +124,9 @@ export const RECOMMENDATION_PRIORITIES = [
 
 /**
  * Cantidad de colores de la paleta de gráficos (tokens --chart-1 … --chart-N en global.css).
+ * Alcanza para las 10 categorías del catálogo sin repetir colores.
  */
-export const CHART_PALETTE_SIZE = 8;
+export const CHART_PALETTE_SIZE = 12;
 
 /** Nivel de riesgo calculado por el backend y su tono visual (átomo badge). */
 export const RISK_LEVELS = {

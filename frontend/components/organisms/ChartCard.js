@@ -20,7 +20,9 @@ const CIRCULAR = ["doughnut", "pie"];
  * - labels: string[]
  * - datasets: [{ label, data: number[], kind?: "line"|"bar" (gráficos mixtos), dashed?: boolean }]
  * - valueFormat: "number" | "currency" | "percent" (ejes, tooltips y resumen)
- * - height: "sm" | "md" | "lg"
+ * - height: "sm" | "md" | "lg" | "fill" (ocupa el alto que deja la grilla, con un mínimo; sirve
+ *   cuando la tarjeta va al lado de algo más alto, como la lista de categorías de Patrones)
+ * - showLegend: false oculta la leyenda (cuando otra parte de la página ya la muestra)
  * - emptyMessage: texto cuando no hay datos
  */
 export class ChartCard extends Component {
@@ -34,6 +36,7 @@ export class ChartCard extends Component {
     datasets: [],
     valueFormat: "number",
     height: "md",
+    showLegend: true,
     emptyMessage: "Todavía no hay datos para graficar.",
   };
 
@@ -113,7 +116,7 @@ export class ChartCard extends Component {
         maintainAspectRatio: false,
         scales: circular ? {} : this._scales(theme),
         plugins: {
-          legend: { labels: { color: theme.label }, position: circular ? "bottom" : "top" },
+          legend: { display: this.options.showLegend, labels: { color: theme.label }, position: circular ? "bottom" : "top" },
           tooltip: {
             callbacks: {
               label: (context) => `${context.dataset.label || context.label}: ${this._format(context.parsed?.y ?? context.parsed)}`,
