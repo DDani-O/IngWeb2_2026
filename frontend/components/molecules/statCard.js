@@ -1,6 +1,7 @@
 /** Molécula `statCard` de la biblioteca de componentes; estilos en statCard.css. */
 import { formatCurrency } from "../../utils/formatters.js";
 import { html } from "../../utils/html.js";
+import { icon as renderIcon } from "../atoms/icon.js";
 import { trend as renderTrend } from "../atoms/trend.js";
 
 /**
@@ -31,16 +32,16 @@ function formatStatValue(value, format = "number") {
  * @param {string} props.label
  * @param {*} props.value
  * @param {"currency"|"number"|"percent"|"text"} [props.format="number"]
- * @param {string} [props.emoji]
+ * @param {string} [props.icon] ícono de Font Awesome (p. ej. "fa-tag"), en el verde de la app como los de las tarjetas.
  * @param {string} [props.subtitle]
  * @param {{value: number|null, label?: string, goodWhen?: "up"|"down"}|null} [props.trend]
  */
-export function statCard({ label, value, format = "number", emoji = "", subtitle = "", trend = null } = {}) {
+export function statCard({ label, value, format = "number", icon = "", subtitle = "", trend = null } = {}) {
   return html`
     <article class="stat-card">
       <div class="stat-card__head">
         <p class="stat-card__label">${label}</p>
-        ${emoji ? html`<span class="stat-card__emoji" aria-hidden="true">${emoji}</span>` : ""}
+        ${renderIcon({ name: icon, className: "stat-card__icon accent" })}
       </div>
       <p class="stat-card__value">${formatStatValue(value, format)}</p>
       ${subtitle ? html`<p class="stat-card__sub">${subtitle}</p>` : ""}

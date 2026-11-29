@@ -83,10 +83,10 @@ export class PatronesPage extends PageController {
 
   _renderStats(analysis) {
     this.element.querySelector("#patternsStats").innerHTML = html`
-      ${statCard({ label: "Gasto promedio mensual", emoji: "📊", value: analysis.monthlyAverage, format: "currency", subtitle: "Meses completos anteriores con gastos" })}
-      ${statCard({ label: "Gasto del mes", emoji: "💸", value: analysis.totalThisMonth, format: "currency", subtitle: "Mes en curso", trend: { value: analysis.changeVsPreviousMonth, label: "vs. mes anterior" } })}
-      ${statCard({ label: "Día de mayor gasto", emoji: "📅", value: analysis.peakWeekday === null ? "--" : formatWeekday(analysis.peakWeekday), format: "text", subtitle: "Periodo analizado" })}
-      ${statCard({ label: "Gastos inusuales", emoji: "🔎", value: analysis.unusualExpenses.length, subtitle: "Últimos 30 días" })}
+      ${statCard({ label: "Gasto promedio mensual", icon: "fa-chart-column", value: analysis.monthlyAverage, format: "currency", subtitle: "Meses completos anteriores con gastos" })}
+      ${statCard({ label: "Gasto del mes", icon: "fa-money-bill-wave", value: analysis.totalThisMonth, format: "currency", subtitle: "Mes en curso", trend: { value: analysis.changeVsPreviousMonth, label: "vs. mes anterior" } })}
+      ${statCard({ label: "Día de mayor gasto", icon: "fa-calendar-day", value: analysis.peakWeekday === null ? "--" : formatWeekday(analysis.peakWeekday), format: "text", subtitle: "Periodo analizado" })}
+      ${statCard({ label: "Gastos inusuales", icon: "fa-magnifying-glass", value: analysis.unusualExpenses.length, subtitle: "Últimos 30 días" })}
     `;
   }
 

@@ -84,7 +84,7 @@ Rigen dos reglas de comunicación: **los datos bajan por props y los avisos sube
 |---|---|---|
 | Átomo | `button` | `label, variant (primary·ghost·danger), size, icon, type, href, newTab, action, id, block, disabled` |
 | Átomo | `badge` · `avatar` · `trend` · `icon` | `text, tone, icon` · `name, size` · `value, label, goodWhen` · `name, label, family (solid·brands)` |
-| Molécula | `statCard` | `label, value, format (currency·number·percent·text), emoji, subtitle, trend` |
+| Molécula | `statCard` | `label, value, format (currency·number·percent·text), icon, subtitle, trend` |
 | Molécula | `alertItem` · `keyValueList` · `mediaItem` | `title, description, tone, emoji` · `items, variant` · `title, subtitle, leading, trailing, variant` |
 | Molécula | `formField` / `formGrid` | `id, name, label, type, value, options, required, readonly, hint, width, inputAttrs` |
 | Molécula | `infoCard` · `dateCard` · `profileSummary` | `title, icon, subtitle, body, footer, highlight` · `date` · `fullName, email, items, footer` |

@@ -14,10 +14,10 @@ import { statCard } from "./statCard.js";
 /** KPIs principales del análisis. */
 export function analysisStats(analysis) {
   return html`
-    ${statCard({ label: "Gasto del mes", emoji: "💸", value: analysis.totalThisMonth, format: "currency", subtitle: "Mes en curso", trend: { value: analysis.changeVsPreviousMonth, label: "vs. mismo periodo del mes anterior" } })}
-    ${statCard({ label: "Promedio mensual", emoji: "📊", value: analysis.monthlyAverage, format: "currency", subtitle: "Meses completos anteriores con gastos" })}
-    ${statCard({ label: "Categoría principal", emoji: "🏷️", value: analysis.dominantCategory?.name || "--", format: "text", subtitle: analysis.dominantCategory ? `${analysis.dominantCategory.percentage}% de los gastos` : "Sin gastos registrados" })}
-    ${statCard({ label: "Gastos inusuales", emoji: "🔎", value: analysis.unusualExpenses.length, subtitle: "Últimos 30 días" })}
+    ${statCard({ label: "Gasto del mes", icon: "fa-money-bill-wave", value: analysis.totalThisMonth, format: "currency", subtitle: "Mes en curso", trend: { value: analysis.changeVsPreviousMonth, label: "vs. mismo periodo del mes anterior" } })}
+    ${statCard({ label: "Promedio mensual", icon: "fa-chart-column", value: analysis.monthlyAverage, format: "currency", subtitle: "Meses completos anteriores con gastos" })}
+    ${statCard({ label: "Categoría principal", icon: "fa-tag", value: analysis.dominantCategory?.name || "--", format: "text", subtitle: analysis.dominantCategory ? `${analysis.dominantCategory.percentage}% de los gastos` : "Sin gastos registrados" })}
+    ${statCard({ label: "Gastos inusuales", icon: "fa-magnifying-glass", value: analysis.unusualExpenses.length, subtitle: "Últimos 30 días" })}
   `;
 }
 

@@ -81,9 +81,9 @@ export class AsesorDashboardPage extends PageController {
   _renderStats(summary) {
     const readRate = summary.sentRecommendations ? Math.round((summary.readRecommendations / summary.sentRecommendations) * 100) : 0;
     this.element.querySelector("#advisorStats").innerHTML = html`
-      ${statCard({ label: "Clientes activos", emoji: "👥", value: summary.activeClients, subtitle: "Asignados a tu cartera" })}
-      ${statCard({ label: "Recomendaciones leídas", emoji: "📈", value: readRate, format: "percent", subtitle: `${summary.readRecommendations} de ${summary.sentRecommendations} enviadas` })}
-      ${statCard({ label: "Clientes con gastos inusuales", emoji: "📌", value: summary.clientsWithAlerts, subtitle: "Requieren seguimiento" })}
+      ${statCard({ label: "Clientes activos", icon: "fa-users", value: summary.activeClients, subtitle: "Asignados a tu cartera" })}
+      ${statCard({ label: "Recomendaciones leídas", icon: "fa-envelope-open-text", value: readRate, format: "percent", subtitle: `${summary.readRecommendations} de ${summary.sentRecommendations} enviadas` })}
+      ${statCard({ label: "Clientes con gastos inusuales", icon: "fa-circle-exclamation", value: summary.clientsWithAlerts, subtitle: "Requieren seguimiento" })}
     `;
   }
 
