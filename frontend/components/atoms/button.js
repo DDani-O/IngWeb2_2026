@@ -13,7 +13,6 @@ const VARIANTS = ["primary", "ghost", "danger"];
  * @param {string|null} [props.icon] clase de Font Awesome (ej. "fa-floppy-disk")
  * @param {"button"|"submit"} [props.type="button"]
  * @param {string|null} [props.href]
- * @param {boolean} [props.newTab=false] abre el link en pestaña nueva
  * @param {string|null} [props.action] valor de data-action (para delegación de eventos en el padre)
  * @param {string|null} [props.id] valor de data-id
  * @param {boolean} [props.block=false] ocupa todo el ancho
@@ -28,7 +27,6 @@ export function button({
   icon = null,
   type = "button",
   href = null,
-  newTab = false,
   action = null,
   id = null,
   block = false,
@@ -47,7 +45,7 @@ export function button({
   const content = html`${renderIcon({ name: icon })}<span>${label}</span>`;
 
   if (href) {
-    return html`<a ${attrs({ ...common, href, target: newTab ? "_blank" : null, rel: newTab ? "noopener" : null })}>${content}</a>`;
+    return html`<a ${attrs({ ...common, href })}>${content}</a>`;
   }
 
   return html`<button ${attrs({ ...common, type, disabled })}>${content}</button>`;

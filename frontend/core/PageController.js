@@ -1,5 +1,4 @@
 /** Base de las páginas con datos: carga con estado, acciones con aviso y helpers de DOM. */
-import { ROUTES } from "../utils/constants.js";
 import { errorState, loadingState } from "../components/molecules/stateBlock.js";
 import { ChartCard } from "../components/organisms/ChartCard.js";
 import { Component } from "./Component.js";
@@ -117,23 +116,5 @@ export class PageController extends Component {
     if (target) {
       target.textContent = value;
     }
-  }
-
-  /**
-   * Vincula los botones .js-dashboard-back: vuelven al dashboard y, si ya está abierto
-   * en otra pestaña, cierran esta (ver core/TabRegistry.js).
-   */
-  _bindDashboardBackButtons(route = ROUTES.CLIENT_DASHBOARD) {
-    this.element.querySelectorAll(".js-dashboard-back").forEach((button) => {
-      this.listen(button, "click", (event) => {
-        event.preventDefault();
-        const navigate = (target) => this.options.router?.navigate(target);
-        if (this.options.tabRegistry) {
-          this.options.tabRegistry.returnTo(route, navigate);
-        } else {
-          navigate(route);
-        }
-      });
-    });
   }
 }

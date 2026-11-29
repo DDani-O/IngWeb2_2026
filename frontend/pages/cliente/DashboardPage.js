@@ -75,7 +75,7 @@ export class DashboardPage extends PageController {
         ${profile?.origin === "asesor" ? badge({ text: "Asignado por tu asesor", tone: "info", icon: "fa-user-tie", title: profile.reason || null }) : ""}
         ${analysis.byCategory.slice(0, PROFILE_TAGS).map((item) => badge({ text: item.category }))}
       </div>`,
-      footer: button({ label: "Ver perfiles de gasto", variant: "ghost", icon: "fa-user-tag", href: buildHash(ROUTES.CLIENT_PERFILES), newTab: true }),
+      footer: button({ label: "Ver perfiles de gasto", variant: "ghost", icon: "fa-user-tag", href: buildHash(ROUTES.CLIENT_PERFILES) }),
     });
   }
 
@@ -87,8 +87,7 @@ export class DashboardPage extends PageController {
         icon,
         subtitle,
         body: items.length ? keyValueList({ items }) : html`<p class="text-muted">Sin datos todavía.</p>`,
-        // Detalle o análisis desde el dashboard: pestaña nueva (ver core/TabRegistry.js).
-        footer: button({ label: "Ver detalle", variant: "ghost", size: "sm", href: buildHash(route), newTab: true }),
+        footer: button({ label: "Ver detalle", variant: "ghost", size: "sm", href: buildHash(route) }),
       });
 
     this.element.querySelector("#dashboardSummaries").innerHTML = html`
@@ -122,7 +121,7 @@ export class DashboardPage extends PageController {
 
   _renderCharts(analysis) {
     const charts = analysisCharts(analysis, {
-      categoryLink: { href: buildHash(ROUTES.CLIENT_PATRONES), label: "Ver más detalles en Patrones de Consumo", newTab: true },
+      categoryLink: { href: buildHash(ROUTES.CLIENT_PATRONES), label: "Ver más detalles en Patrones de Consumo" },
     });
 
     this._showCharts({

@@ -8,7 +8,6 @@ import { html } from "../../utils/html.js";
 export const CLIENT_LAYOUT = {
   panelTitle: "Panel",
   userMeta: { label: "Editar Perfil", route: ROUTES.CLIENT_PERFIL },
-  homeRoute: ROUTES.CLIENT_DASHBOARD,
   navigation: [
     { route: ROUTES.CLIENT_DASHBOARD, icon: "fa-house", label: "Dashboard" },
     { route: ROUTES.CLIENT_CARGAR_GASTO, icon: "fa-circle-plus", label: "Cargar Gasto" },
@@ -26,7 +25,6 @@ export const CLIENT_LAYOUT = {
 export const ADVISOR_LAYOUT = {
   panelTitle: "Asesor",
   userMeta: { label: "Panel profesional", route: ROUTES.ADVISOR_PERFIL },
-  homeRoute: ROUTES.ADVISOR_DASHBOARD,
   navigation: [
     { route: ROUTES.ADVISOR_DASHBOARD, icon: "fa-house", label: "Dashboard" },
     { route: ROUTES.ADVISOR_CLIENTES, icon: "fa-users", label: "Mis Clientes" },
@@ -40,15 +38,13 @@ const OFFCANVAS_ID = "appSidebarOffcanvas";
  * Layout de las páginas autenticadas: topbar, sidebar (offcanvas) y footer.
  * Se monta una sola vez por rol; el router solo reemplaza el contenido de `outlet`.
  *
- * Props: `config` (CLIENT_LAYOUT o ADVISOR_LAYOUT), `user` ({ fullName }),
- * `onLogout()` y `onReturnHome(path)` (volver al inicio respetando las pestañas abiertas).
+ * Props: `config` (CLIENT_LAYOUT o ADVISOR_LAYOUT), `user` ({ fullName }) y `onLogout()`.
  */
 export class AppLayout extends Component {
   static DEFAULTS = {
     config: CLIENT_LAYOUT,
     user: null,
     onLogout: () => {},
-    onReturnHome: null,
   };
 
   /**
@@ -85,13 +81,6 @@ export class AppLayout extends Component {
       if (event.target.closest('[data-action="logout"]')) {
         this._hideSidebar();
         this.options.onLogout();
-        return;
-      }
-
-      const homeLink = event.target.closest("[data-home-link]");
-      if (homeLink && this.options.onReturnHome && !homeLink.classList.contains("active")) {
-        event.preventDefault();
-        this.options.onReturnHome(this.options.config.homeRoute);
       }
     });
 
@@ -207,10 +196,9 @@ export class AppLayout extends Component {
   }
 
   _links(links) {
-    const homeRoute = this.options.config.homeRoute;
     return links.map(
       ({ route, icon, label }) =>
-        html`<a class="sidebar-link" href="${buildHash(route)}" data-route="${route}" ${route === homeRoute ? html`data-home-link` : ""}><i class="fa-solid ${icon}"></i>${label}</a>`
+        html`<a class="sidebar-link" href="${buildHash(route)}" data-route="${route}"><i class="fa-solid ${icon}"></i>${label}</a>`
     );
   }
 

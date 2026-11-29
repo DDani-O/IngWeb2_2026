@@ -32,10 +32,6 @@ export class PatronesPage extends PageController {
     });
   }
 
-  attachEvents() {
-    this._bindDashboardBackButtons();
-  }
-
   _renderInsights(analysis) {
     const insights = [];
     const dominant = analysis.dominantCategory;

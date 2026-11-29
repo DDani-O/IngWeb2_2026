@@ -53,7 +53,6 @@ export class RecomendacionesPage extends PageController {
   attachEvents() {
     this.listen(this.element, "filters-change", () => this._renderGroups());
     this.listen(this.element.querySelector("#recommendationGroups"), "click", (event) => this._handleAction(event));
-    this._bindDashboardBackButtons();
   }
 
   _filtered() {

@@ -42,8 +42,6 @@ export const STORAGE_KEYS = {
   EXPENSE_DRAFT: "fintrack.expenseDraft",
   API_DRIVER: "fintrack.apiDriver",
   MOCK_DB: "fintrack.mockDb",
-  TAB_REGISTRY: "fintrack.openTabs.v1",
-  TAB_ID: "fintrack.tabId",
 };
 
 /**
@@ -100,7 +98,6 @@ export const UI_LAYOUT = {
 export const UI_TIMING = {
   TOAST_DISMISS_MS: 3200,
   TESTIMONIAL_AUTOPLAY_MS: 5000,
-  TAB_CLOSE_FALLBACK_MS: 120,
   MOCK_LATENCY_MS: 220,
   SEARCH_DEBOUNCE_MS: 300,
   /** Si /health no respondió en este tiempo, se avisa que el servidor está despertando. */

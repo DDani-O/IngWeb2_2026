@@ -15,7 +15,7 @@ const CIRCULAR = ["doughnut", "pie"];
  * al cambiar el tema.
  *
  * Props:
- * - title, icon, caption (texto bajo el gráfico), link: { href, label, newTab }
+ * - title, icon, caption (texto bajo el gráfico), link: { href, label }
  * - type: "bar" | "line" | "doughnut" | "pie"
  * - labels: string[]
  * - datasets: [{ label, data: number[], kind?: "line"|"bar" (gráficos mixtos), dashed?: boolean }]
@@ -57,7 +57,7 @@ export class ChartCard extends Component {
             `
           : emptyState({ icon: "fa-chart-simple", title: window.Chart ? emptyMessage : "No se pudo cargar la librería de gráficos." })}
         ${caption ? html`<p class="chart-card__caption">${caption}</p>` : ""}
-        ${link ? html`<a class="chart-card__link" href="${link.href}" ${link.newTab ? html`target="_blank" rel="noopener"` : ""}>${link.label}</a>` : ""}
+        ${link ? html`<a class="chart-card__link" href="${link.href}">${link.label}</a>` : ""}
       </article>
     `;
 

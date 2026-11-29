@@ -12,7 +12,7 @@ python3 -m http.server 5500    # desde frontend/ → http://localhost:5500 (no a
 |---|---|
 | `index.html` · `app.js` | Arranque: tema, sesión, router con layouts y guard por rol, sesión expirada, toasts. |
 | `routes.js` | Tabla de rutas declarativa (§2). |
-| `core/` | `Router`, `Component`, `PageController`, `APIClient`, `AuthManager`, `EventBus`, `ThemeManager`, `TabRegistry`, `templateLoader`. |
+| `core/` | `Router`, `Component`, `PageController`, `APIClient`, `AuthManager`, `EventBus`, `ThemeManager`, `templateLoader`. |
 | `services/` | Un servicio por dominio (`auth`, `profile`, `categories`, `expenses`, `tickets`, `recommendations`, `analysis`, `clients`) y `adapters.js`. |
 | `mocks/` | Backend simulado: `mockServer.js` (rutas y validaciones), `seed.js` (datos), `analytics.js` (reglas del análisis). |
 | `components/` | Biblioteca de componentes (§4), cada uno con su CSS al lado. |
@@ -32,7 +32,7 @@ python3 -m http.server 5500    # desde frontend/ → http://localhost:5500 (no a
   - con otro rol, manda al dashboard propio.
   - Es solo experiencia de usuario: la seguridad la impone el backend con el token.
 - **404:** una ruta inexistente muestra "Ruta no encontrada" en el lugar.
-- **Pestañas:** solo desde el dashboard del cliente, todo link a una sección de consulta (patrones, historial, recomendaciones, perfiles) abre en pestaña nueva. Las acciones (Cargar Gasto), el menú lateral, los links fuera del dashboard y todo el lado del asesor quedan en la misma. `TabRegistry` recuerda qué ruta tiene cada pestaña: al "volver al dashboard" desde una secundaria, si el dashboard ya está abierto en otra, esa pestaña se cierra en vez de duplicarlo.
+- **Navegación:** todo se abre en la misma pestaña, en los dos roles (quien quiera otra la abre con Ctrl+clic). Los "Volver al Dashboard" son links comunes al dashboard del rol.
 
 **Agregar una página:**
 1. Crear `pages/<rol>/NombrePage.js`, que extiende `PageController` y declara `static template = "./pages/<rol>/nombre.html"`.
@@ -82,7 +82,7 @@ Rigen dos reglas de comunicación: **los datos bajan por props y los avisos sube
 
 | Nivel | Componente | Props → eventos |
 |---|---|---|
-| Átomo | `button` | `label, variant (primary·ghost·danger), size, icon, type, href, newTab, action, id, block, disabled` |
+| Átomo | `button` | `label, variant (primary·ghost·danger), size, icon, type, href, action, id, block, disabled` |
 | Átomo | `badge` · `avatar` · `trend` · `icon` | `text, tone, icon` · `name, size` · `value, label, goodWhen` · `name, label, family (solid·brands)` |
 | Molécula | `statCard` | `label, value, format (currency·number·percent·text), icon, subtitle, trend` |
 | Molécula | `alertItem` · `keyValueList` · `mediaItem` | `title, description, tone, emoji` · `items, variant` · `title, subtitle, leading, trailing, variant` |

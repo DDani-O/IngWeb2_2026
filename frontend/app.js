@@ -6,7 +6,6 @@ import { apiClient } from "./core/APIClient.js";
 import { authManager } from "./core/AuthManager.js";
 import { eventBus } from "./core/EventBus.js";
 import { Router } from "./core/Router.js";
-import { tabRegistry } from "./core/TabRegistry.js";
 import { themeManager } from "./core/ThemeManager.js";
 import { ADVISOR_LAYOUT, AppLayout, CLIENT_LAYOUT } from "./components/layout/AppLayout.js";
 import { PublicLayout } from "./components/layout/PublicLayout.js";
@@ -25,7 +24,7 @@ const router = new Router({
     client: () => createAppLayout(CLIENT_LAYOUT),
     advisor: () => createAppLayout(ADVISOR_LAYOUT),
   },
-  pageOptions: () => ({ router, authManager, showToast, tabRegistry }),
+  pageOptions: () => ({ router, authManager, showToast }),
 });
 
 initializeApplication();
@@ -37,7 +36,6 @@ function initializeApplication() {
   authManager.init();
 
   router.beforeEach(requireRoleGuard);
-  tabRegistry.start(router);
 
   // La API respondió 401 con un token enviado: la sesión ya no es válida.
   eventBus.on(EVENTS.AUTH.SESSION_EXPIRED, () => {
@@ -108,6 +106,5 @@ function createAppLayout(config) {
       showToast("Sesión finalizada correctamente.", "success");
       router.navigate(ROUTES.HOME, { modal: "login" });
     },
-    onReturnHome: (path) => tabRegistry.returnTo(path, (target) => router.navigate(target)),
   });
 }

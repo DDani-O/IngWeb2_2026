@@ -39,10 +39,6 @@ export class PerfilesPage extends PageController {
     });
   }
 
-  attachEvents() {
-    this._bindDashboardBackButtons();
-  }
-
   /**
    * @param {object[]} profiles catálogo con su contenido
    * @param {object|null} current perfil vigente del cliente (origin "sistema" o "asesor")

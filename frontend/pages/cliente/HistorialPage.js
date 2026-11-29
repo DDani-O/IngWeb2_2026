@@ -70,7 +70,6 @@ export class HistorialPage extends PageController {
   attachEvents() {
     this.listen(this.element, "filters-change", () => this._loadData(() => this._fetchExpenses()));
     this.listen(this.element, "row-action", (event) => this._handleRowAction(event.detail));
-    this._bindDashboardBackButtons();
   }
 
   async _fetchExpenses() {

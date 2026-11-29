@@ -55,7 +55,6 @@ export class CargarGastoPage extends PageController {
     this.listen(this.element, "expense-change", (event) => this._persistDraft(event.detail.values));
     this.listen(this.element, "expense-secondary", () => this._clearForm());
     this.listen(this.element, "ticket-analyze", (event) => this._analyzeTicket(event.detail.file));
-    this._bindDashboardBackButtons();
   }
 
   _renderRecent(expenses) {

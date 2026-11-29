@@ -26,7 +26,7 @@ export class AsesorPerfilPage extends PageController {
     this.form = this.mountChild(ProfileForm, "#profileForm", {
       idPrefix: "advisorProfile",
       fields: ADVISOR_PROFILE_FIELDS,
-      extraActions: button({ label: "Volver al panel", variant: "ghost", icon: "fa-arrow-left", href: buildHash(ROUTES.ADVISOR_DASHBOARD) }),
+      extraActions: button({ label: "Volver al Dashboard", variant: "ghost", icon: "fa-arrow-left", href: buildHash(ROUTES.ADVISOR_DASHBOARD) }),
     });
 
     this._loadData(async () => {
